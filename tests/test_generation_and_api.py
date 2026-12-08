@@ -181,6 +181,15 @@ def test_service_and_fastapi_routes() -> None:
     docs_res = docs_route.endpoint()
     assert docs_res.total_documents == 1
 
+    # Cek proteksi path traversal / ID tidak valid pada endpoint PDF
+    pdf_route = _get_route(app, "/api/documents/{doc_id}/pdf", "GET")
+    with pytest.raises(HTTPException) as bad_pdf_exc:
+        pdf_route.endpoint("../secret")
+    assert bad_pdf_exc.value.status_code == 400
+    with pytest.raises(HTTPException) as missing_pdf_exc:
+        pdf_route.endpoint("PP-31-2021")
+    assert missing_pdf_exc.value.status_code == 404
+
     chat_route = _get_route(app, "/api/chat", "POST")
     # 1. Pertanyaan valid -> LLM dipanggil & kutipan [42] fiktif dibuang
     ok_res = chat_route.endpoint(ChatRequest(question="Apa isi Pasal 14 PP 31/2021?"))

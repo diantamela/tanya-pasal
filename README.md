@@ -8,37 +8,40 @@ TanyaPasal adalah asisten tanya-jawab peraturan publik Indonesia (kepelabuhanan,
 
 - [x] **R0 · Korpus & Set Uji:** Katalog 18 peraturan ([`data/corpus_manifest.json`](data/corpus_manifest.json)) dan 50 pertanyaan evaluasi termasuk 10 pertanyaan jebakan ([`data/eval_questions.json`](data/eval_questions.json)).
 - [x] **R1 · Ingest & Skema DB:** Migrasi Supabase pgvector + FTS ([`supabase/migrations/0001_initial_schema.sql`](supabase/migrations/0001_initial_schema.sql)), ekstraksi PDF + OCR Tesseract (`ind`) + override teks koreksi, chunking per pasal/ayat/penjelasan, adapter embedding, CLI `ingest`, dan unit test.
-- [ ] **R2 · Pencarian Hibrida:** Pengukuran baseline `hit@5` dan tuning chunking hingga ≥ 85%.
-- [ ] **R3 · Jawaban & Validasi Kutipan:** Endpoint streaming FastAPI, validasi kutipan F-06, fallback Groq.
-- [ ] **R4 · Antarmuka & Rilis:** Aplikasi React + Vite + Tailwind + PDF.js (porting dari [`prototipe_ui_interaktif_tanyapasal.html`](prototipe_ui_interaktif_tanyapasal.html)).
+- [x] **R2 · Pencarian Hibrida:** Pengukuran baseline `hit@5` ([`evaluator.py`](backend/tanyapasal/eval/evaluator.py)) dan hybrid search pgvector + FTS + RRF ([`searcher.py`](backend/tanyapasal/retrieval/searcher.py)).
+- [x] **R3 · Jawaban & Validasi Kutipan:** Endpoint streaming FastAPI ([`app.py`](backend/tanyapasal/api/app.py)), validasi kutipan F-06 ([`validator.py`](backend/tanyapasal/generation/validator.py)), fallback Groq ([`llm.py`](backend/tanyapasal/generation/llm.py)).
+- [x] **R4 · Antarmuka & CI:** Aplikasi React + Vite + Tailwind + PDF.js ([`frontend/`](frontend/)) dan workflow CI ([`ci.yml`](.github/workflows/ci.yml)).
 
-## Menjalankan Lokal (R0 & R1)
+## Menjalankan Lokal
 
-1. Salin `.env.example` menjadi `.env` dan isi kredensial bila ingin menjalankan mode live (Supabase + Gemini).
-2. Buat virtual environment & pasang dependensi:
+1. Salin `.env.example` menjadi `.env` dan isi kredensial (`DATABASE_URL`, `GEMINI_API_KEY`, dan opsional `GROQ_API_KEY`).
+2. Buat virtual environment & pasang dependensi backend:
    ```powershell
    python -m venv .venv
    .\.venv\Scripts\python.exe -m pip install -e ".[dev]"
    ```
-3. Validasi korpus & set uji R0:
+3. Jalankan backend FastAPI:
+   ```powershell
+   .\.venv\Scripts\uvicorn.exe tanyapasal.api.app:app --reload --port 8000
+   ```
+4. Jalankan frontend React + Vite (terminal terpisah):
+   ```powershell
+   cd frontend
+   npm install
+   npm run dev
+   ```
+5. Validasi korpus, jalankan test & linter:
    ```powershell
    .\.venv\Scripts\python.exe -m tanyapasal.cli eval-check
-   ```
-4. Jalankan dry-run ingest untuk menguji ekstraksi & chunking tanpa koneksi DB/API:
-   ```powershell
-   .\.venv\Scripts\python.exe -m tanyapasal.cli ingest --dry-run
-   ```
-5. Jalankan test & linter:
-   ```powershell
-   .\.venv\Scripts\python.exe -m pytest
-   .\.venv\Scripts\python.exe -m ruff check backend tests
+   .\.venv\Scripts\pytest.exe -v
+   .\.venv\Scripts\ruff.exe check backend tests
    ```
 
 ## Tabel Hasil Evaluasi
 
 | Metrik | Target MVP | Hasil Terkini | Catatan |
 | --- | --- | --- | --- |
-| Ketepatan pengambilan (`hit@5`) | ≥ 85% | *Menunggu R2* | PDF korpus JDIH sedang dikumpulkan |
-| Ketepatan kutipan | ≥ 90% | *Menunggu R3* | — |
-| Menolak dengan benar (10 soal jebakan) | ≥ 90% | *Menunggu R3* | — |
-| Waktu jawaban (median) | ≤ 8 detik | *Menunggu R3* | — |
+| Ketepatan pengambilan (`hit@5`) | ≥ 85% | *Menunggu PDF JDIH* | Jalankan `tanyapasal eval` setelah ingest korpus |
+| Ketepatan kutipan | ≥ 90% | *Menunggu evaluasi live* | Validasi otomatis kutipan F-06 aktif |
+| Menolak dengan benar (10 soal jebakan) | ≥ 90% | *Menunggu evaluasi live* | Guardrail ambang batas + tanpa panggil LLM |
+| Waktu jawaban (median) | ≤ 8 detik | *Menunggu evaluasi live* | Streaming SSE aktif di `/api/chat/stream` |
