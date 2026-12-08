@@ -1,0 +1,1801 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TanyaPasal — Asisten Regulasi Kepelabuhanan & PNBP</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            surface: {
+              base: '#FFFFFF',
+              subtle: '#F9FAFB',
+              muted: '#F3F4F6',
+            },
+            accent: {
+              600: '#0284C7',
+              700: '#0369A1',
+              50: '#F0F9FF',
+              100: '#E0F2FE',
+            },
+          },
+          boxShadow: {
+            composer: '0 8px 30px -6px rgba(15, 23, 42, 0.08), 0 2px 8px -2px rgba(15, 23, 42, 0.04)',
+            float: '0 10px 25px -5px rgba(15, 23, 42, 0.1), 0 4px 10px -4px rgba(15, 23, 42, 0.05)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* Custom scrollbar minimalis ala Claude / ChatGPT */
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #E2E8F0;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #CBD5E1;
+    }
+
+    /* Animasi pulse lembut untuk highlight pasal di PDF Artifact */
+    @keyframes highlightFlash {
+      0% {
+        background-color: #BAE6FD;
+        box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.22);
+      }
+      50% {
+        background-color: #FEF08A;
+        box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.28);
+      }
+      100% {
+        background-color: #FEF9C3;
+        box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.45);
+      }
+    }
+    .pdf-highlight-active {
+      animation: highlightFlash 1.4s ease-out forwards;
+      background-color: #FEF9C3;
+      border-left: 4px solid #0284C7;
+    }
+
+    /* Kursor berkedip halus saat streaming jawaban AI */
+    @keyframes blinkCursor {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .streaming-cursor::after {
+      content: '●';
+      display: inline-block;
+      margin-left: 4px;
+      font-size: 0.75em;
+      color: #0284C7;
+      animation: blinkCursor 0.8s infinite;
+    }
+
+    /* Subtle dot grid background pada area empty state */
+    .ai-subtle-bg {
+      background-image: radial-gradient(#E2E8F0 0.75px, transparent 0.75px);
+      background-size: 20px 20px;
+    }
+  </style>
+</head>
+<body class="bg-white text-slate-800 font-sans antialiased h-screen flex overflow-hidden selection:bg-sky-100 selection:text-sky-950">
+
+  <!-- Backdrop Mobile untuk Sidebar -->
+  <div
+    id="sidebarBackdrop"
+    class="fixed inset-0 bg-slate-900/25 backdrop-blur-[1px] z-30 hidden lg:hidden transition-opacity"
+  ></div>
+
+  <!-- ==================== ZONA 1: COLLAPSIBLE AI SIDEBAR (KIRI) ==================== -->
+  <aside
+    id="leftSidebar"
+    data-collapsed="false"
+    class="fixed lg:static inset-y-0 left-0 z-40 w-[260px] bg-[#F9FAFB] border-r border-slate-200/80 flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-all duration-200 ease-out shrink-0 overflow-hidden"
+  >
+    <!-- Atas: Header Brand & Tombol Percakapan Baru -->
+    <div class="p-3 flex flex-col gap-2.5 min-h-0 flex-1">
+      <div class="flex items-center justify-between px-1.5 py-1">
+        <div class="flex items-center gap-2 min-w-0">
+          <div class="w-7 h-7 rounded-lg bg-slate-900 text-white flex items-center justify-center shrink-0 shadow-2xs">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-sky-400"></i>
+          </div>
+          <span class="font-bold text-[15px] tracking-tight text-slate-900 truncate">TanyaPasal</span>
+          <span class="px-1.5 py-0.5 rounded-md bg-slate-200/70 text-[10px] font-mono font-medium text-slate-600">
+            RAG
+          </span>
+        </div>
+
+        <!-- Collapse button (Desktop) & Close button (Mobile) -->
+        <button
+          id="btnCollapseSidebarDesktop"
+          type="button"
+          title="Ciutkan sidebar"
+          class="hidden lg:inline-flex p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition cursor-pointer"
+        >
+          <i data-lucide="panel-left-close" class="w-4 h-4"></i>
+        </button>
+        <button
+          id="btnCloseSidebarMobile"
+          type="button"
+          title="Tutup menu"
+          class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition"
+        >
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Tombol + Percakapan Baru ala Claude / ChatGPT -->
+      <button
+        id="btnNewChat"
+        type="button"
+        class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl bg-white hover:bg-slate-100/80 border border-slate-200/90 text-slate-800 text-[13px] font-semibold shadow-2xs transition cursor-pointer group"
+      >
+        <span class="flex items-center gap-2">
+          <i data-lucide="plus" class="w-4 h-4 text-sky-600"></i>
+          <span>Percakapan Baru</span>
+        </span>
+        <span class="text-[10px] font-mono text-slate-400 group-hover:text-slate-500">⌘K</span>
+      </button>
+
+      <!-- Daftar Riwayat Sesi Aktif -->
+      <div class="flex-1 overflow-y-auto pr-0.5 mt-2 space-y-1">
+        <div class="px-2 pb-1 flex items-center justify-between">
+          <span class="text-[11px] font-medium text-slate-400">Riwayat Sesi</span>
+          <span class="text-[10px] text-slate-400">Lokal</span>
+        </div>
+        <div id="sessionListContainer" class="space-y-0.5">
+          <!-- Diisi oleh JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Bawah Sidebar: Daftar Peraturan (18 Dokumen) & Info Pembaruan Korpus -->
+    <div class="p-3 border-t border-slate-200/80 space-y-2">
+      <button
+        id="btnOpenCorpusModal"
+        type="button"
+        class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl bg-white hover:bg-sky-50/70 border border-slate-200/90 hover:border-sky-200 text-left transition group cursor-pointer"
+      >
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-7 h-7 rounded-lg bg-sky-50 text-sky-600 flex items-center justify-center shrink-0 group-hover:bg-sky-600 group-hover:text-white transition">
+            <i data-lucide="book-open-check" class="w-3.5 h-3.5"></i>
+          </div>
+          <div class="truncate">
+            <div class="text-xs font-semibold text-slate-800 group-hover:text-slate-950 truncate">
+              Daftar Peraturan (18 Dokumen)
+            </div>
+            <div class="text-[10.5px] text-slate-400">412 pasal terindeks</div>
+          </div>
+        </div>
+        <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-400 group-hover:text-sky-600 shrink-0"></i>
+      </button>
+
+      <div class="px-2 py-1 flex items-center justify-between text-[11px] text-slate-400">
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+          <span>Korpus JDIH aktif</span>
+        </span>
+        <span class="font-mono text-[10px]">18 Jan 2027</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==================== ZONA 2: MAIN AI CHAT CANVAS (TENGAH) ==================== -->
+  <div class="flex-1 flex flex-col min-w-0 bg-white relative">
+
+    <!-- Minimalist Floating Top Header -->
+    <header class="h-14 px-3 sm:px-5 flex items-center justify-between gap-2 shrink-0 bg-white/80 backdrop-blur-md z-20">
+      <div class="flex items-center gap-2">
+        <!-- Tombol Expand Sidebar (saat collapsed di desktop atau di mobile) -->
+        <button
+          id="btnExpandSidebar"
+          type="button"
+          title="Buka sidebar riwayat"
+          class="p-2 rounded-xl text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition cursor-pointer lg:hidden"
+        >
+          <i data-lucide="panel-left" class="w-4 h-4"></i>
+        </button>
+
+        <!-- Model / Engine Pill ala Claude & Gemini -->
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl hover:bg-slate-100/80 transition cursor-default">
+          <span class="font-semibold text-sm text-slate-800">TanyaPasal</span>
+          <span class="text-xs text-slate-400">·</span>
+          <span class="text-xs font-medium text-slate-500">Kepelabuhanan &amp; PNBP</span>
+          <span class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10.5px] font-medium">
+            <i data-lucide="shield-check" class="w-3 h-3"></i>
+            Kutipan Terverifikasi
+          </span>
+        </div>
+      </div>
+
+      <!-- Kanan: Tombol Buka Artifact PDF -->
+      <div class="flex items-center gap-2">
+        <button
+          id="btnTogglePdfTop"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium border border-slate-200 bg-white text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition shadow-2xs cursor-pointer"
+        >
+          <i data-lucide="file-text" class="w-3.5 h-3.5 text-sky-600"></i>
+          <span id="btnTogglePdfLabel">Buka Dokumen PDF</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Scrollable Centered Reading Column -->
+    <main id="chatScrollArea" class="flex-1 overflow-y-auto px-4 sm:px-6 pb-4">
+      <div class="max-w-[760px] mx-auto w-full">
+
+        <!-- EMPTY STATE ALA CLAUDE / GEMINI -->
+        <div id="emptyStateView" class="min-h-[calc(100vh-15rem)] flex flex-col justify-center py-8 sm:py-12">
+          <div class="space-y-8">
+            <!-- Sapaan AI Modern -->
+            <div class="space-y-3">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-medium">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-sky-600"></i>
+                <span>Asisten Regulasi Berbasis Pasal Resmi</span>
+              </div>
+              <h1 class="text-2xl sm:text-4xl font-bold tracking-tight text-slate-900 leading-tight">
+                Ada aturan kepelabuhanan atau tarif PNBP yang ingin Anda cek?
+              </h1>
+              <p class="text-sm sm:text-base text-slate-500 max-w-2xl leading-relaxed">
+                Tanyakan dalam bahasa sehari-hari. Setiap jawaban disertai kutipan pasal dan halaman PDF asli—jika dasar hukumnya tidak ada di korpus, saya akan menjawab <span class="text-slate-700 font-medium">"tidak ditemukan"</span>.
+              </p>
+            </div>
+
+            <!-- 3 Prompt Chips / Kartu Contoh Pertanyaan Klik-Pakai -->
+            <div class="space-y-2.5">
+              <div class="text-xs font-medium text-slate-400">Coba tanyakan sesuatu:</div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <!-- Prompt 1 -->
+                <button
+                  type="button"
+                  data-sample-question="Apa saja syarat dan batas waktu perpanjangan izin TUKS?"
+                  class="sample-question-btn text-left p-4 rounded-2xl bg-[#F9FAFB] hover:bg-slate-100/90 border border-slate-200/80 hover:border-slate-300 transition-all flex flex-col justify-between gap-4 cursor-pointer group"
+                >
+                  <p class="text-[13.5px] font-medium text-slate-800 leading-snug group-hover:text-slate-950">
+                    Syarat dan batas waktu perpanjangan izin TUKS?
+                  </p>
+                  <div class="flex items-center justify-between text-[11px] text-slate-400">
+                    <span class="inline-flex items-center gap-1">
+                      <i data-lucide="anchor" class="w-3.5 h-3.5 text-sky-600"></i>
+                      Perizinan TUKS
+                    </span>
+                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 text-slate-600 transition"></i>
+                  </div>
+                </button>
+
+                <!-- Prompt 2 -->
+                <button
+                  type="button"
+                  data-sample-question="Berapa besaran tarif PNBP jasa labuh untuk kapal niaga dalam negeri?"
+                  class="sample-question-btn text-left p-4 rounded-2xl bg-[#F9FAFB] hover:bg-slate-100/90 border border-slate-200/80 hover:border-slate-300 transition-all flex flex-col justify-between gap-4 cursor-pointer group"
+                >
+                  <p class="text-[13.5px] font-medium text-slate-800 leading-snug group-hover:text-slate-950">
+                    Tarif PNBP jasa labuh untuk kapal niaga dalam negeri?
+                  </p>
+                  <div class="flex items-center justify-between text-[11px] text-slate-400">
+                    <span class="inline-flex items-center gap-1">
+                      <i data-lucide="receipt" class="w-3.5 h-3.5 text-sky-600"></i>
+                      Tarif PNBP
+                    </span>
+                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 text-slate-600 transition"></i>
+                  </div>
+                </button>
+
+                <!-- Prompt 3 (Pertanyaan Jebakan) -->
+                <button
+                  type="button"
+                  data-sample-question="Apakah izin mendirikan bangunan rumah tinggal diatur di sini?"
+                  class="sample-question-btn text-left p-4 rounded-2xl bg-[#F9FAFB] hover:bg-amber-50/50 border border-slate-200/80 hover:border-amber-200 transition-all flex flex-col justify-between gap-4 cursor-pointer group"
+                >
+                  <p class="text-[13.5px] font-medium text-slate-800 leading-snug group-hover:text-slate-950">
+                    Apakah izin mendirikan bangunan rumah tinggal diatur di sini?
+                  </p>
+                  <div class="flex items-center justify-between text-[11px] text-amber-700/80">
+                    <span class="inline-flex items-center gap-1">
+                      <i data-lucide="shield-alert" class="w-3.5 h-3.5"></i>
+                      Uji Anti-Halusinasi
+                    </span>
+                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition"></i>
+                  </div>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STREAM PERCAKAPAN AI -->
+        <div id="messagesContainer" class="space-y-8 hidden pt-2 pb-6">
+          <!-- Pesan dirender dinamis oleh JavaScript -->
+        </div>
+
+      </div>
+    </main>
+
+    <!-- FLOATING ROUNDED COMPOSER (INPUT BOX MENGAMBANG DI BAWAH) -->
+    <div class="px-4 sm:px-6 pb-4 pt-2 bg-gradient-to-t from-white via-white to-white/80 shrink-0 z-20">
+      <div class="max-w-[760px] mx-auto w-full space-y-2">
+
+        <!-- Kotak Input Mengambang ala Claude / ChatGPT -->
+        <form
+          id="chatForm"
+          class="bg-[#F9FAFB] focus-within:bg-white border border-slate-200/90 focus-within:border-slate-300 rounded-3xl p-3 shadow-composer transition-all"
+        >
+          <!-- Textarea Pertanyaan -->
+          <textarea
+            id="chatInput"
+            rows="1"
+            placeholder="Tanyakan pasal, syarat perizinan, atau tarif PNBP..."
+            class="w-full max-h-36 resize-none bg-transparent text-[14.5px] text-slate-800 placeholder:text-slate-400 px-2 pt-0.5 pb-2 focus:outline-none leading-relaxed"
+          ></textarea>
+
+          <!-- Toolbar Bawah di Dalam Composer: Filter Peraturan & Tombol Kirim -->
+          <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-slate-200/60">
+            <!-- Dropdown Filter Peraturan Terintegrasi -->
+            <div class="relative inline-flex items-center min-w-0 max-w-[260px] sm:max-w-xs">
+              <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 pointer-events-none"></i>
+              <select
+                id="docFilterSelect"
+                aria-label="Filter peraturan"
+                class="w-full appearance-none bg-white hover:bg-slate-100/80 border border-slate-200/80 text-slate-600 text-xs font-medium rounded-full pl-8 pr-7 py-1.5 focus:outline-none focus:border-sky-500 transition cursor-pointer truncate"
+              >
+                <option value="all">Semua Peraturan (18)</option>
+                <option value="PP-31-2021">PP No. 31 Tahun 2021 — Kepelabuhanan</option>
+                <option value="PM-52-2021">PM No. 52 Tahun 2021 — Tersus &amp; TUKS</option>
+                <option value="PP-15-2016">PP No. 15 Tahun 2016 — Tarif PNBP</option>
+              </select>
+              <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 absolute right-2.5 pointer-events-none"></i>
+            </div>
+
+            <!-- Tombol Kirim Bulat Modern -->
+            <button
+              id="btnSend"
+              type="submit"
+              aria-label="Kirim pertanyaan"
+              class="w-8 h-8 rounded-full bg-slate-900 hover:bg-slate-800 disabled:bg-slate-300 disabled:cursor-not-allowed text-white flex items-center justify-center transition shrink-0 cursor-pointer shadow-2xs"
+            >
+              <i data-lucide="arrow-up" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </form>
+
+        <!-- Catatan Privasi & Disclaimer Halus di Bawah Input -->
+        <p class="text-center text-[11px] text-slate-400 leading-normal px-2">
+          Jangan masukkan NIK atau data pribadi pemohon · Ringkasan informatif, bukan nasihat hukum.
+        </p>
+      </div>
+    </div>
+
+    <!-- Floating Hover Tooltip untuk Inline Citation [1], [2] -->
+    <div
+      id="citationHoverTooltip"
+      class="fixed z-50 hidden max-w-xs p-3 rounded-xl bg-slate-900 text-white text-xs shadow-float pointer-events-none space-y-1 transition-opacity duration-150"
+    >
+      <div id="tooltipHeader" class="font-mono text-[11px] font-semibold text-sky-300"></div>
+      <div id="tooltipSnippet" class="text-slate-200 leading-relaxed text-[11.5px]"></div>
+      <div class="text-[10px] text-slate-400 pt-0.5">Klik untuk membuka halaman PDF →</div>
+    </div>
+  </div>
+
+  <!-- ==================== ZONA 3: PDF ARTIFACT SLIDE-OVER PANE (KANAN) ==================== -->
+  <aside
+    id="pdfViewerPanel"
+    class="hidden fixed inset-0 lg:static lg:inset-auto z-40 lg:z-20 w-full lg:w-[46%] xl:w-[44%] bg-[#F3F4F6] border-l border-slate-200 flex-col shrink-0 transition-all duration-200"
+  >
+    <!-- Header Artifact ala Claude Artifacts -->
+    <div class="h-14 bg-white border-b border-slate-200 px-4 flex items-center justify-between gap-2 shrink-0">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button
+          id="btnClosePdfMobile"
+          type="button"
+          class="lg:hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium transition"
+        >
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+          <span>Kembali</span>
+        </button>
+
+        <div class="w-7 h-7 rounded-lg bg-sky-50 text-sky-600 hidden lg:flex items-center justify-center shrink-0">
+          <i data-lucide="file-text" class="w-4 h-4"></i>
+        </div>
+
+        <div class="truncate">
+          <div class="flex items-center gap-2">
+            <span id="pdfDocTitle" class="text-xs sm:text-sm font-bold text-slate-900 truncate">
+              PP No. 31 Tahun 2021
+            </span>
+            <span id="pdfCitedBadge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-sky-50 border border-sky-200/80 text-sky-700 font-mono text-[10.5px] font-semibold shrink-0">
+              <span id="pdfCitedLabel">Pasal 14</span>
+            </span>
+          </div>
+          <p id="pdfDocSubtitle" class="text-[11px] text-slate-400 truncate">
+            Penyelenggaraan Bidang Pelayaran
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1 shrink-0">
+        <button
+          id="btnDownloadPdf"
+          type="button"
+          class="p-2 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition cursor-pointer"
+          title="Unduh PDF asli"
+        >
+          <i data-lucide="download" class="w-4 h-4"></i>
+        </button>
+        <button
+          id="btnClosePdf"
+          type="button"
+          class="hidden lg:inline-flex p-2 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition cursor-pointer"
+          title="Tutup panel dokumen"
+        >
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Sub-toolbar Kontrol Halaman & Zoom -->
+    <div class="bg-[#F9FAFB] border-b border-slate-200/80 px-4 py-2 flex items-center justify-between gap-2 text-xs shrink-0">
+      <div class="flex items-center gap-1.5">
+        <button
+          id="btnPrevPage"
+          type="button"
+          class="p-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-600 transition cursor-pointer"
+          title="Halaman sebelumnya"
+        >
+          <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
+        </button>
+        <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 font-mono text-[11px] text-slate-600">
+          Hal. <strong id="pdfCurrentPage" class="text-slate-900">9</strong> / <span id="pdfTotalPages">64</span>
+        </span>
+        <button
+          id="btnNextPage"
+          type="button"
+          class="p-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-600 transition cursor-pointer"
+          title="Halaman berikutnya"
+        >
+          <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-1 bg-white border border-slate-200 rounded-lg p-0.5">
+        <button
+          id="btnZoomOut"
+          type="button"
+          class="p-1 rounded-md hover:bg-slate-100 text-slate-600 transition cursor-pointer"
+          title="Perkecil"
+        >
+          <i data-lucide="minus" class="w-3.5 h-3.5"></i>
+        </button>
+        <span id="pdfZoomLabel" class="font-mono text-[11px] text-slate-600 w-10 text-center">100%</span>
+        <button
+          id="btnZoomIn"
+          type="button"
+          class="p-1 rounded-md hover:bg-slate-100 text-slate-600 transition cursor-pointer"
+          title="Perbesar"
+        >
+          <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Lembaran Halaman PDF -->
+    <div id="pdfCanvasContainer" class="flex-1 overflow-y-auto p-4 sm:p-6 flex justify-center items-start">
+      <div
+        id="pdfPageSheet"
+        style="transform: scale(1); transform-origin: top center;"
+        class="w-full max-w-[560px] bg-white shadow-sm border border-slate-200/90 rounded-sm p-6 sm:p-9 text-slate-800 space-y-5 transition-transform duration-150"
+      >
+        <!-- Konten halaman PDF dirender dinamis -->
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==================== MODAL DAFTAR DOKUMEN KORPUS (18 DOKUMEN) ==================== -->
+  <div
+    id="corpusModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="corpusModalTitle"
+  >
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-3xl max-h-[85vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center">
+            <i data-lucide="book-open-check" class="w-4 h-4 text-sky-400"></i>
+          </div>
+          <div>
+            <h2 id="corpusModalTitle" class="text-base font-bold text-slate-900">
+              Daftar Peraturan dalam Korpus (18 Dokumen)
+            </h2>
+            <p class="text-xs text-slate-500">
+              412 potongan pasal terindeks di pgvector · Sinkronisasi terakhir 18 Jan 2027
+            </p>
+          </div>
+        </div>
+        <button
+          id="btnCloseCorpusModal"
+          type="button"
+          class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition cursor-pointer"
+        >
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-5">
+        <div class="overflow-x-auto border border-slate-200/80 rounded-xl">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200/80 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                <th class="py-3 px-3.5">Peraturan</th>
+                <th class="py-3 px-3.5">Topik</th>
+                <th class="py-3 px-3.5 text-center">Tahun</th>
+                <th class="py-3 px-3.5 text-right">Potongan Pasal</th>
+              </tr>
+            </thead>
+            <tbody id="corpusTableBody" class="divide-y divide-slate-100 text-slate-700">
+              <!-- Diisi oleh JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="px-5 py-3.5 border-t border-slate-100 bg-slate-50/70 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+        <span>Peraturan lama ditandai <em>"Periksa perubahan terbaru"</em> pada kartu kutipan.</span>
+        <button
+          id="btnDoneCorpusModal"
+          type="button"
+          class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold transition cursor-pointer"
+        >
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div
+    id="toastBanner"
+    class="fixed bottom-5 right-5 z-50 transform translate-y-16 opacity-0 pointer-events-none transition-all duration-200 flex items-center gap-2 px-4 py-2.5 rounded-full bg-slate-900 text-white text-xs font-medium shadow-float"
+  >
+    <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i>
+    <span id="toastMessage">Tersalin ke clipboard!</span>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIKA INTERAKTIF ==================== -->
+  <script>
+    /**
+     * 1. BASIS DATA SIMULASI DOKUMEN PDF & PASAL
+     */
+    const PDF_DOCUMENTS = {
+      'PP-31-2021': {
+        id: 'PP-31-2021',
+        shortTitle: 'PP No. 31 Tahun 2021',
+        fullTitle: 'Peraturan Pemerintah Nomor 31 Tahun 2021 tentang Penyelenggaraan Bidang Pelayaran',
+        year: 2021,
+        totalPages: 64,
+        pages: {
+          9: {
+            bab: 'BAB III · KEPELABUHANAN',
+            bagian: 'Bagian Keempat — Terminal Khusus dan Terminal untuk Kepentingan Sendiri',
+            beforeText:
+              'Pasal 13\n(1) Pembangunan dan pengoperasian Terminal untuk Kepentingan Sendiri (TUKS) dilakukan berdasarkan perizinan berusaha yang diterbitkan oleh Menteri atau gubernur sesuai kewenangannya.\n(2) Perizinan berusaha sebagaimana dimaksud pada ayat (1) berlaku untuk jangka waktu paling lama 10 (sepuluh) tahun dan dapat diperpanjang.',
+            citedPasal: 'Pasal 14',
+            citedText:
+              'Pasal 14\n(1) Pemegang perizinan berusaha TUKS wajib mengajukan permohonan perpanjangan paling lambat 30 (tiga puluh) hari kalender sebelum jangka waktu izin berakhir.\n(2) Permohonan perpanjangan sebagaimana dimaksud pada ayat (1) wajib melampirkan laporan kegiatan operasional tahunan, bukti pemenuhan standar keselamatan pelayaran, serta rekomendasi teknis dari Penyelenggara Pelabuhan setempat.',
+            afterText:
+              'Pasal 15\nDalam hal pemegang izin tidak mengajukan perpanjangan hingga batas waktu sebagaimana dimaksud dalam Pasal 14 ayat (1), izin pengoperasian TUKS dinyatakan berakhir demi hukum.'
+          },
+          10: {
+            bab: 'BAB III · KEPELABUHANAN',
+            bagian: 'Bagian Keempat — Kewajiban Pemegang Izin',
+            beforeText:
+              'Pasal 15\nDalam hal pemegang izin tidak mengajukan perpanjangan hingga batas waktu sebagaimana dimaksud dalam Pasal 14 ayat (1), izin pengoperasian TUKS dinyatakan berakhir demi hukum.',
+            citedPasal: 'Pasal 16',
+            citedText:
+              'Pasal 16\n(1) Pemegang perizinan berusaha TUKS bertanggung jawab memelihara kolam pelabuhan, alur-pelayaran penghubung, serta sarana bantu navigasi-pelayaran di lingkungan kerjanya.',
+            afterText:
+              'Pasal 17\nPengawasan terhadap pemenuhan kewajiban teknis operasional TUKS dilaksanakan secara berkala setiap 6 (enam) bulan oleh Syahbandar dan Otoritas Pelabuhan.'
+          }
+        }
+      },
+      'PM-52-2021': {
+        id: 'PM-52-2021',
+        shortTitle: 'PM No. 52 Tahun 2021',
+        fullTitle: 'Peraturan Menteri Perhubungan Nomor PM 52 Tahun 2021 tentang Terminal Khusus dan Terminal untuk Kepentingan Sendiri',
+        year: 2021,
+        totalPages: 42,
+        pages: {
+          5: {
+            bab: 'BAB II · TATA CARA PERPANJANGAN IZIN TUKS',
+            bagian: 'Paragraf 2 — Persyaratan Administrasi dan Teknis',
+            beforeText:
+              'Pasal 7\nPermohonan perpanjangan persetujuan pengelolaan TUKS diajukan secara elektronik melalui sistem perizinan berusaha terintegrasi secara elektronik (OSS).',
+            citedPasal: 'Pasal 8',
+            citedText:
+              'Pasal 8\n(1) Dokumen teknis yang wajib dilampirkan dalam permohonan perpanjangan meliputi: a. gambar tata letak (layout) dermaga terkini; b. hasil survei batimetri kolam dermaga paling lama 6 (enam) bulan terakhir; dan c. dokumen persetujuan lingkungan yang masih berlaku.\n(2) Verifikasi lapangan oleh tim teknis Penyelenggara Pelabuhan diselesaikan paling lama 7 (tujuh) hari kerja setelah berkas dinyatakan lengkap.',
+            afterText:
+              'Pasal 9\nApabila hasil verifikasi lapangan menemukan perubahan konstruksi dermaga tanpa persetujuan penyesuaian, pemohon wajib menyelesaikan penyesuaian izin terlebih dahulu.'
+          }
+        }
+      },
+      'PP-15-2016': {
+        id: 'PP-15-2016',
+        shortTitle: 'PP No. 15 Tahun 2016',
+        fullTitle: 'Peraturan Pemerintah Nomor 15 Tahun 2016 tentang Jenis dan Tarif atas Jenis Penerimaan Negara Bukan Pajak yang Berlaku pada Kementerian Perhubungan',
+        year: 2016,
+        totalPages: 118,
+        pages: {
+          24: {
+            bab: 'LAMPIRAN · JENIS DAN TARIF PNBP DIREKTORAT JENDERAL PERHUBUNGAN LAUT',
+            bagian: 'A. Jasa Kepelabuhanan pada Pelabuhan yang Belum Diusahakan Secara Komersial',
+            beforeText:
+              '1. Jasa Pelayanan Kapal\nPerhitungan tarif jasa labuh didasarkan pada ukuran tonase kotor kapal (Gross Tonnage / GT) untuk setiap kali kunjungan (per call) di perairan pelabuhan.',
+            citedPasal: 'Lampiran I Angka 1 huruf a',
+            citedText:
+              'Lampiran I Angka 1 huruf a — Tarif Jasa Labuh:\n1) Kapal niaga angkutan laut dalam negeri (trayek tetap dan tidak tetap): sebesar Rp 85,00 (delapan puluh lima rupiah) per GT per kunjungan.\n2) Kapal niaga angkutan laut luar negeri: sebesar US$ 0,048 per GT per kunjungan.\n3) Kapal pelayaran rakyat dan kapal perintis: dibebaskan atau dikenakan tarif Rp 0,00 sesuai ketentuan penugasan pemerintah.',
+            afterText:
+              'Catatan Lampiran:\nMasa labuh dihitung untuk jangka waktu paling lama 15 (lima belas) hari kalender; kelebihan hari berikutnya dikenakan tarif tambahan sesuai kelompok kelas pelabuhan.'
+          },
+          25: {
+            bab: 'LAMPIRAN · JENIS DAN TARIF PNBP DIREKTORAT JENDERAL PERHUBUNGAN LAUT',
+            bagian: 'A. Jasa Kepelabuhanan — Jasa Tambat',
+            beforeText:
+              '2. Jasa Tambat Kapal\nJasa tambat dikenakan terhadap kapal yang bertambat pada tambatan dermaga beton, besi, kayu, atau pelampung.',
+            citedPasal: 'Lampiran I Angka 2 huruf a',
+            citedText:
+              'Lampiran I Angka 2 huruf a — Tarif Jasa Tambat:\nKapal angkutan laut dalam negeri yang bertambat di dermaga beton/besi dikenakan tarif Rp 60,00 per GT per etmal (24 jam).',
+            afterText:
+              'Pembulatan waktu tambat dihitung per seperempat etmal (6 jam) apabila kurang dari 1 etmal penuh.'
+          }
+        }
+      }
+    };
+
+    /**
+     * 2. DAFTAR 18 DOKUMEN KORPUS
+     */
+    const CORPUS_LIST = [
+      { code: 'PP No. 31 Tahun 2021', title: 'Penyelenggaraan Bidang Pelayaran', topic: 'Kepelabuhanan', year: 2021, chunks: 54 },
+      { code: 'PM No. 52 Tahun 2021', title: 'Terminal Khusus dan Terminal untuk Kepentingan Sendiri', topic: 'Perizinan Perairan', year: 2021, chunks: 38 },
+      { code: 'PP No. 15 Tahun 2016', title: 'Jenis dan Tarif atas Jenis PNBP Kementerian Perhubungan', topic: 'Tarif PNBP', year: 2016, chunks: 62 },
+      { code: 'UU No. 17 Tahun 2008', title: 'Pelayaran (beserta perubahan UU Cipta Kerja)', topic: 'Kepelabuhanan', year: 2008, chunks: 48 },
+      { code: 'PM No. 50 Tahun 2021', title: 'Penyelenggaraan Pelabuhan Laut', topic: 'Kepelabuhanan', year: 2021, chunks: 31 },
+      { code: 'PM No. 57 Tahun 2015', title: 'Pemanduan dan Penundaan Kapal', topic: 'Kepelabuhanan', year: 2015, chunks: 24 },
+      { code: 'PP No. 21 Tahun 2021', title: 'Penyelenggaraan Penataan Ruang Laut & Perairan', topic: 'Perizinan Perairan', year: 2021, chunks: 29 },
+      { code: 'PM No. 125 Tahun 2018', title: 'Pengerukan dan Reklamasi di Wilayah Perairan', topic: 'Perizinan Perairan', year: 2018, chunks: 22 },
+      { code: 'PM No. 129 Tahun 2016', title: 'Alur-Pelayaran di Laut dan Bangunan/Instalasi di Perairan', topic: 'Perizinan Perairan', year: 2016, chunks: 19 },
+      { code: 'PM No. 72 Tahun 2017', title: 'Jenis, Struktur, Golongan dan Mekanisme Penetapan Tarif Jasa Kepelabuhanan', topic: 'Tarif PNBP', year: 2017, chunks: 18 },
+      { code: 'PM No. 15 Tahun 2022', title: 'Tata Cara Pemungutan dan Penyetoran PNBP Transportasi Laut', topic: 'Tarif PNBP', year: 2022, chunks: 15 },
+      { code: 'KP DJPL No. 342/2022', title: 'Petunjuk Teknis Verifikasi Lapangan Perpanjangan Izin TUKS', topic: 'Perizinan Perairan', year: 2022, chunks: 12 },
+      { code: 'PM No. 20 Tahun 2017', title: 'Terminal Khusus dan TUKS (Ketentuan Peralihan)', topic: 'Perizinan Perairan', year: 2017, chunks: 9 },
+      { code: 'PP No. 5 Tahun 2021', title: 'Penyelenggaraan Perizinan Berusaha Berbasis Risiko (Sektor Transportasi)', topic: 'Perizinan Perairan', year: 2021, chunks: 11 },
+      { code: 'PM No. 58 Tahun 2013', title: 'Penanggulangan Pencemaran di Perairan dan Pelabuhan', topic: 'Kepelabuhanan', year: 2013, chunks: 7 },
+      { code: 'PM No. 36 Tahun 2012', title: 'Organisasi dan Tata Kerja Kantor Kesyahbandaran dan Otoritas Pelabuhan', topic: 'Kepelabuhanan', year: 2012, chunks: 5 },
+      { code: 'PM No. 93 Tahun 2013', title: 'Penyelenggaraan dan Pengusahaan Angkutan Laut', topic: 'Kepelabuhanan', year: 2013, chunks: 4 },
+      { code: 'SE Dirjen Hubla No. 14/2023', title: 'Pedoman Pemeriksaan Kelengkapan Dokumen Lingkungan Dermaga', topic: 'Perizinan Perairan', year: 2023, chunks: 4 },
+    ];
+
+    /**
+     * 3. KNOWLEDGE BASE SIMULASI RAG + REASONING STEPS
+     */
+    const RAG_SCENARIOS = [
+      {
+        id: 'tuks-perpanjangan',
+        keywords: ['tuks', 'perpanjangan', 'perpanjang', 'syarat', 'batas waktu', 'dermaga', 'izin'],
+        requiredDocIds: ['PP-31-2021', 'PM-52-2021'],
+        found: true,
+        reasoningSteps: [
+          'Mencari pasal relevan via Hybrid Search (pgvector + FTS): kueri "perpanjangan izin TUKS"',
+          'Ditemukan 2 potongan teratas: PP 31/2021 Pasal 14 (RRF 0.032) & PM 52/2021 Pasal 8 (RRF 0.029)',
+          'Memverifikasi kutipan [1], [2] terhadap konteks pasal sebelum menyusun jawaban'
+        ],
+        segments: [
+          { type: 'text', value: 'Permohonan perpanjangan perizinan berusaha Terminal untuk Kepentingan Sendiri (TUKS) wajib diajukan paling lambat ' },
+          { type: 'text', value: '30 (tiga puluh) hari kalender sebelum jangka waktu izin berakhir', bold: true },
+          { type: 'text', value: ' ' },
+          { type: 'cite', index: 1 },
+          { type: 'text', value: '. Jika melewati batas waktu tersebut, izin pengoperasian TUKS akan berakhir demi hukum.\n\nDokumen teknis yang wajib dilampirkan melalui sistem OSS meliputi:\n' },
+          { type: 'text', value: '1. Laporan kegiatan operasional tahunan, bukti pemenuhan standar keselamatan pelayaran, serta rekomendasi teknis dari Penyelenggara Pelabuhan setempat ' },
+          { type: 'cite', index: 1 },
+          { type: 'text', value: '.\n' },
+          { type: 'text', value: '2. Gambar tata letak (layout) dermaga terkini, hasil survei batimetri kolam dermaga paling lama 6 bulan terakhir, dan dokumen persetujuan lingkungan yang masih berlaku ' },
+          { type: 'cite', index: 2 },
+          { type: 'text', value: '.' }
+        ],
+        citations: [
+          {
+            index: 1,
+            docId: 'PP-31-2021',
+            docShort: 'PP No. 31 Tahun 2021',
+            pasal: 'Pasal 14 Ayat (1)–(2)',
+            page: 9,
+            year: 2021,
+            snippet: 'Permohonan perpanjangan wajib diajukan paling lambat 30 hari kalender sebelum izin berakhir dengan melampirkan laporan operasional & rekomendasi teknis.'
+          },
+          {
+            index: 2,
+            docId: 'PM-52-2021',
+            docShort: 'PM No. 52 Tahun 2021',
+            pasal: 'Pasal 8 Ayat (1)–(2)',
+            page: 5,
+            year: 2021,
+            snippet: 'Melampirkan gambar layout dermaga terkini, hasil survei batimetri kolam dermaga maks. 6 bulan terakhir, dan persetujuan lingkungan.'
+          }
+        ]
+      },
+      {
+        id: 'pnbp-labuh',
+        keywords: ['tarif', 'pnbp', 'labuh', 'kapal', 'niaga', 'biaya', 'gt', 'tambat'],
+        requiredDocIds: ['PP-15-2016'],
+        found: true,
+        reasoningSteps: [
+          'Mencari pasal relevan via Hybrid Search (pgvector + FTS): kueri "tarif PNBP jasa labuh kapal"',
+          'Ditemukan 2 lampiran tarif pada PP No. 15 Tahun 2016 (Hal. 24 dan Hal. 25)',
+          'Memverifikasi kutipan [1], [2] dan nominal tarif terhadap tabel lampiran'
+        ],
+        segments: [
+          { type: 'text', value: 'Berdasarkan ketentuan Penerimaan Negara Bukan Pajak (PNBP) pada Kementerian Perhubungan, besaran tarif jasa labuh di pelabuhan yang belum diusahakan secara komersial untuk ' },
+          { type: 'text', value: 'kapal niaga angkutan laut dalam negeri adalah sebesar Rp 85,00 per Gross Tonnage (GT) per kunjungan', bold: true },
+          { type: 'text', value: ' ' },
+          { type: 'cite', index: 1 },
+          { type: 'text', value: '.\n\nKetentuan terkait lainnya dalam lampiran yang sama:\n' },
+          { type: 'text', value: '• Untuk kapal niaga angkutan laut luar negeri dikenakan tarif sebesar US$ 0,048 per GT per kunjungan ' },
+          { type: 'cite', index: 1 },
+          { type: 'text', value: '.\n' },
+          { type: 'text', value: '• Apabila kapal bertambat di dermaga beton atau besi, dikenakan tarif jasa tambat sebesar Rp 60,00 per GT per etmal (24 jam) ' },
+          { type: 'cite', index: 2 },
+          { type: 'text', value: '.' }
+        ],
+        citations: [
+          {
+            index: 1,
+            docId: 'PP-15-2016',
+            docShort: 'PP No. 15 Tahun 2016',
+            pasal: 'Lampiran I Angka 1 huruf a',
+            page: 24,
+            year: 2016,
+            snippet: 'Tarif jasa labuh kapal niaga angkutan laut dalam negeri: Rp 85,00 per GT per kunjungan (per call).'
+          },
+          {
+            index: 2,
+            docId: 'PP-15-2016',
+            docShort: 'PP No. 15 Tahun 2016',
+            pasal: 'Lampiran I Angka 2 huruf a',
+            page: 25,
+            year: 2016,
+            snippet: 'Tarif jasa tambat kapal angkutan laut dalam negeri di dermaga beton/besi: Rp 60,00 per GT per etmal (24 jam).'
+          }
+        ]
+      },
+      {
+        id: 'tidak-ditemukan',
+        keywords: ['rumah', 'imb', 'pbg', 'bangunan', 'pajak bumi', 'nikah', 'paspor'],
+        requiredDocIds: [],
+        found: false,
+        reasoningSteps: [
+          'Mencari pasal relevan via Hybrid Search (pgvector + FTS) di 18 dokumen korpus',
+          'Skor kemiripan tertinggi (0.21) berada di bawah ambang batas minimum (0.65)',
+          'Menghentikan pemanggilan LLM (Guardrail Anti-Halusinasi) -> kembalikan status Tidak Ditemukan'
+        ],
+        reason: 'Korpus TanyaPasal hanya mencakup peraturan kepelabuhanan, perizinan usaha perairan (Tersus/TUKS), dan tarif PNBP transportasi laut. Tidak ditemukan pasal yang mengatur izin mendirikan bangunan rumah tinggal.',
+        suggestedKeywords: [
+          'Syarat perpanjangan izin TUKS',
+          'Tarif PNBP jasa labuh kapal',
+          'Survei batimetri kolam dermaga',
+          'Masa berlaku izin Terminal Khusus'
+        ]
+      }
+    ];
+
+    /**
+     * 4. STATE APLIKASI & RIWAYAT SESI AWAL
+     */
+    const INITIAL_SESSIONS = [
+      {
+        id: 'session-new',
+        title: 'Percakapan Baru',
+        updatedAt: 'Baru saja',
+        messages: []
+      },
+      {
+        id: 'session-tuks',
+        title: 'Syarat perpanjangan izin TUKS',
+        updatedAt: '10:42 WIB',
+        messages: [
+          {
+            role: 'user',
+            text: 'Apa saja syarat dan batas waktu perpanjangan izin TUKS?'
+          },
+          {
+            role: 'assistant',
+            found: true,
+            reasoningSteps: RAG_SCENARIOS[0].reasoningSteps,
+            segments: RAG_SCENARIOS[0].segments,
+            citations: RAG_SCENARIOS[0].citations
+          }
+        ]
+      },
+      {
+        id: 'session-pnbp',
+        title: 'Tarif jasa labuh kapal',
+        updatedAt: 'Kemarin',
+        messages: [
+          {
+            role: 'user',
+            text: 'Berapa besaran tarif PNBP jasa labuh untuk kapal niaga dalam negeri?'
+          },
+          {
+            role: 'assistant',
+            found: true,
+            reasoningSteps: RAG_SCENARIOS[1].reasoningSteps,
+            segments: RAG_SCENARIOS[1].segments,
+            citations: RAG_SCENARIOS[1].citations
+          }
+        ]
+      },
+      {
+        id: 'session-trap',
+        title: 'Izin bangunan rumah tinggal (Tes Jebakan)',
+        updatedAt: 'Kemarin',
+        messages: [
+          {
+            role: 'user',
+            text: 'Apakah izin mendirikan bangunan rumah tinggal diatur di sini?'
+          },
+          {
+            role: 'assistant',
+            found: false,
+            reasoningSteps: RAG_SCENARIOS[2].reasoningSteps,
+            reason: RAG_SCENARIOS[2].reason,
+            suggestedKeywords: RAG_SCENARIOS[2].suggestedKeywords
+          }
+        ]
+      }
+    ];
+
+    const state = {
+      sessions: JSON.parse(JSON.stringify(INITIAL_SESSIONS)),
+      activeSessionId: 'session-new',
+      selectedFilter: 'all',
+      sidebarCollapsed: false,
+      isStreaming: false,
+      pdfOpen: false,
+      activePdfDocId: 'PP-31-2021',
+      activePdfPage: 9,
+      activeCitedPasal: 'Pasal 14',
+      pdfZoom: 100
+    };
+
+    /**
+     * 5. REFERENSI ELEMEN DOM
+     */
+    const els = {
+      leftSidebar: document.getElementById('leftSidebar'),
+      sidebarBackdrop: document.getElementById('sidebarBackdrop'),
+      btnCollapseSidebarDesktop: document.getElementById('btnCollapseSidebarDesktop'),
+      btnCloseSidebarMobile: document.getElementById('btnCloseSidebarMobile'),
+      btnExpandSidebar: document.getElementById('btnExpandSidebar'),
+      btnNewChat: document.getElementById('btnNewChat'),
+      sessionListContainer: document.getElementById('sessionListContainer'),
+      docFilterSelect: document.getElementById('docFilterSelect'),
+      chatScrollArea: document.getElementById('chatScrollArea'),
+      emptyStateView: document.getElementById('emptyStateView'),
+      messagesContainer: document.getElementById('messagesContainer'),
+      chatForm: document.getElementById('chatForm'),
+      chatInput: document.getElementById('chatInput'),
+      btnSend: document.getElementById('btnSend'),
+      citationHoverTooltip: document.getElementById('citationHoverTooltip'),
+      tooltipHeader: document.getElementById('tooltipHeader'),
+      tooltipSnippet: document.getElementById('tooltipSnippet'),
+      // PDF Panel
+      pdfViewerPanel: document.getElementById('pdfViewerPanel'),
+      btnTogglePdfTop: document.getElementById('btnTogglePdfTop'),
+      btnTogglePdfLabel: document.getElementById('btnTogglePdfLabel'),
+      btnClosePdf: document.getElementById('btnClosePdf'),
+      btnClosePdfMobile: document.getElementById('btnClosePdfMobile'),
+      pdfDocTitle: document.getElementById('pdfDocTitle'),
+      pdfDocSubtitle: document.getElementById('pdfDocSubtitle'),
+      pdfCurrentPage: document.getElementById('pdfCurrentPage'),
+      pdfTotalPages: document.getElementById('pdfTotalPages'),
+      pdfCitedBadge: document.getElementById('pdfCitedBadge'),
+      pdfCitedLabel: document.getElementById('pdfCitedLabel'),
+      btnPrevPage: document.getElementById('btnPrevPage'),
+      btnNextPage: document.getElementById('btnNextPage'),
+      btnZoomIn: document.getElementById('btnZoomIn'),
+      btnZoomOut: document.getElementById('btnZoomOut'),
+      pdfZoomLabel: document.getElementById('pdfZoomLabel'),
+      pdfPageSheet: document.getElementById('pdfPageSheet'),
+      btnDownloadPdf: document.getElementById('btnDownloadPdf'),
+      // Modal Korpus
+      corpusModal: document.getElementById('corpusModal'),
+      btnOpenCorpusModal: document.getElementById('btnOpenCorpusModal'),
+      btnCloseCorpusModal: document.getElementById('btnCloseCorpusModal'),
+      btnDoneCorpusModal: document.getElementById('btnDoneCorpusModal'),
+      corpusTableBody: document.getElementById('corpusTableBody'),
+      // Toast
+      toastBanner: document.getElementById('toastBanner'),
+      toastMessage: document.getElementById('toastMessage')
+    };
+
+    /**
+     * 6. FUNGSI UTILITAS UI & COLLAPSIBLE SIDEBAR
+     */
+    let toastTimeout = null;
+    function showToast(message) {
+      els.toastMessage.textContent = message;
+      els.toastBanner.classList.remove('translate-y-16', 'opacity-0');
+      els.toastBanner.classList.add('translate-y-0', 'opacity-100');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        els.toastBanner.classList.add('translate-y-16', 'opacity-0');
+        els.toastBanner.classList.remove('translate-y-0', 'opacity-100');
+      }, 2600);
+    }
+
+    function copyTextToClipboard(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Jawaban beserta kutipan tersalin!');
+      } catch (err) {
+        showToast('Gagal menyalin teks.');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function toggleDesktopSidebar(collapse) {
+      state.sidebarCollapsed = collapse;
+      if (collapse) {
+        els.leftSidebar.classList.add('lg:w-0', 'lg:border-r-0', 'lg:opacity-0');
+        els.leftSidebar.classList.remove('lg:w-[260px]');
+        els.btnExpandSidebar.classList.remove('lg:hidden');
+      } else {
+        els.leftSidebar.classList.remove('lg:w-0', 'lg:border-r-0', 'lg:opacity-0');
+        els.leftSidebar.classList.add('lg:w-[260px]');
+        els.btnExpandSidebar.classList.add('lg:hidden');
+      }
+    }
+
+    function openMobileSidebar() {
+      els.leftSidebar.classList.remove('-translate-x-full');
+      els.sidebarBackdrop.classList.remove('hidden');
+    }
+
+    function closeMobileSidebar() {
+      els.leftSidebar.classList.add('-translate-x-full');
+      els.sidebarBackdrop.classList.add('hidden');
+    }
+
+    /**
+     * 7. RENDER SIDEBAR SESI & MODAL KORPUS
+     */
+    function renderSessionList() {
+      els.sessionListContainer.innerHTML = '';
+      state.sessions.forEach((session) => {
+        const isActive = session.id === state.activeSessionId;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-left text-[13px] transition cursor-pointer ${
+          isActive
+            ? 'bg-slate-200/75 text-slate-900 font-semibold'
+            : 'text-slate-600 hover:bg-slate-200/45 hover:text-slate-900'
+        }`;
+        btn.innerHTML = `
+          <i data-lucide="message-square" class="w-3.5 h-3.5 shrink-0 ${
+            isActive ? 'text-sky-600' : 'text-slate-400'
+          }"></i>
+          <span class="truncate flex-1">${escapeHtml(session.title)}</span>
+        `;
+        btn.addEventListener('click', () => {
+          if (state.isStreaming) return;
+          state.activeSessionId = session.id;
+          closeMobileSidebar();
+          renderSessionList();
+          renderActiveSession();
+        });
+        els.sessionListContainer.appendChild(btn);
+      });
+      lucide.createIcons();
+    }
+
+    function renderCorpusModalTable() {
+      els.corpusTableBody.innerHTML = CORPUS_LIST.map(
+        (doc) => `
+        <tr class="hover:bg-slate-50/80 transition">
+          <td class="py-3 px-3.5">
+            <div class="font-mono text-xs font-semibold text-slate-900">${escapeHtml(doc.code)}</div>
+            <div class="text-xs text-slate-500 mt-0.5 line-clamp-1">${escapeHtml(doc.title)}</div>
+          </td>
+          <td class="py-3 px-3.5">
+            <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-sky-50 text-sky-700 border border-sky-100">
+              ${escapeHtml(doc.topic)}
+            </span>
+          </td>
+          <td class="py-3 px-3.5 text-center font-mono text-xs text-slate-600">${doc.year}</td>
+          <td class="py-3 px-3.5 text-right font-mono text-xs font-semibold text-slate-700">${doc.chunks}</td>
+        </tr>
+      `
+      ).join('');
+    }
+
+    /**
+     * 8. PENAMPIL PDF.js ARTIFACT PANE (KANAN)
+     */
+    function openPdfCitation(docId, pageNumber, citedPasal) {
+      const doc = PDF_DOCUMENTS[docId] || PDF_DOCUMENTS['PP-31-2021'];
+      state.pdfOpen = true;
+      state.activePdfDocId = doc.id;
+      state.activePdfPage = pageNumber || Number(Object.keys(doc.pages)[0]);
+      state.activeCitedPasal = citedPasal || '';
+
+      els.pdfViewerPanel.classList.remove('hidden');
+      els.pdfViewerPanel.classList.add('flex');
+      els.btnTogglePdfLabel.textContent = 'Tutup Dokumen PDF';
+
+      renderPdfPage();
+    }
+
+    function closePdfPanel() {
+      state.pdfOpen = false;
+      els.pdfViewerPanel.classList.add('hidden');
+      els.pdfViewerPanel.classList.remove('flex');
+      els.btnTogglePdfLabel.textContent = 'Buka Dokumen PDF';
+    }
+
+    function renderPdfPage() {
+      const doc = PDF_DOCUMENTS[state.activePdfDocId];
+      if (!doc) return;
+
+      els.pdfDocTitle.textContent = doc.shortTitle;
+      els.pdfDocSubtitle.textContent = doc.fullTitle;
+      els.pdfCurrentPage.textContent = state.activePdfPage;
+      els.pdfTotalPages.textContent = doc.totalPages;
+
+      if (state.activeCitedPasal) {
+        els.pdfCitedBadge.classList.remove('hidden');
+        els.pdfCitedBadge.classList.add('inline-flex');
+        els.pdfCitedLabel.textContent = state.activeCitedPasal;
+      } else {
+        els.pdfCitedBadge.classList.add('hidden');
+      }
+
+      const pageData = doc.pages[state.activePdfPage];
+      if (pageData) {
+        els.pdfPageSheet.innerHTML = `
+          <div class="border-b border-slate-200 pb-3 flex items-center justify-between text-[10px] font-mono text-slate-400">
+            <span>LEMBARAN NEGARA REPUBLIK INDONESIA · ${escapeHtml(doc.shortTitle.toUpperCase())}</span>
+            <span>HAL. ${state.activePdfPage}</span>
+          </div>
+
+          <div class="text-center space-y-1 py-1">
+            <div class="text-[11px] font-bold tracking-wider uppercase text-slate-500">${escapeHtml(pageData.bab)}</div>
+            <div class="text-xs font-semibold text-slate-700">${escapeHtml(pageData.bagian)}</div>
+          </div>
+
+          <div class="text-[12.5px] leading-relaxed text-slate-500 whitespace-pre-line font-serif">${escapeHtml(pageData.beforeText)}</div>
+
+          <!-- BLOK PASAL YANG DIKUTIP DENGAN HIGHLIGHT INTERAKTIF -->
+          <div id="highlightedPasalBlock" class="p-3.5 rounded-lg pdf-highlight-active transition-all">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-sky-600 text-white font-mono text-[10px] font-semibold">
+                KUTIPAN TERVERIFIKASI · ${escapeHtml(pageData.citedPasal)}
+              </span>
+              <span class="font-mono text-[10px] text-amber-800 font-medium">Hal. ${state.activePdfPage}</span>
+            </div>
+            <div class="text-[13px] leading-relaxed text-slate-900 font-medium whitespace-pre-line font-serif">${escapeHtml(pageData.citedText)}</div>
+          </div>
+
+          <div class="text-[12.5px] leading-relaxed text-slate-500 whitespace-pre-line font-serif">${escapeHtml(pageData.afterText)}</div>
+
+          <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-[10px] font-mono text-slate-400">
+            <span>Sumber: JDIH Kemenhub / Setneg</span>
+            <span>- ${state.activePdfPage} -</span>
+          </div>
+        `;
+      } else {
+        els.pdfPageSheet.innerHTML = `
+          <div class="border-b border-slate-200 pb-3 flex items-center justify-between text-[10px] font-mono text-slate-400">
+            <span>${escapeHtml(doc.shortTitle.toUpperCase())}</span>
+            <span>HAL. ${state.activePdfPage}</span>
+          </div>
+          <div class="py-12 text-center space-y-2">
+            <p class="text-xs font-semibold text-slate-600">Pratinjau Halaman ${state.activePdfPage} dari ${doc.totalPages}</p>
+            <p class="text-xs text-slate-500 max-w-xs mx-auto leading-relaxed">
+              Halaman ini memuat ketentuan lanjutan dalam ${escapeHtml(doc.shortTitle)}. Klik badge kutipan pada jawaban AI untuk langsung melompat ke pasal yang dirujuk.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-slate-100 text-center text-[10px] font-mono text-slate-400">
+            - ${state.activePdfPage} -
+          </div>
+        `;
+      }
+
+      const highlightEl = document.getElementById('highlightedPasalBlock');
+      if (highlightEl) {
+        highlightEl.classList.remove('pdf-highlight-active');
+        void highlightEl.offsetWidth;
+        highlightEl.classList.add('pdf-highlight-active');
+      }
+
+      lucide.createIcons();
+    }
+
+    /**
+     * 9. RENDER PERCAKAPAN AI (ALA CLAUDE / PERPLEXITY)
+     */
+    function getActiveSession() {
+      return state.sessions.find((s) => s.id === state.activeSessionId) || state.sessions[0];
+    }
+
+    function renderActiveSession() {
+      const session = getActiveSession();
+      if (!session || session.messages.length === 0) {
+        els.emptyStateView.classList.remove('hidden');
+        els.messagesContainer.classList.add('hidden');
+        els.messagesContainer.innerHTML = '';
+        return;
+      }
+
+      els.emptyStateView.classList.add('hidden');
+      els.messagesContainer.classList.remove('hidden');
+      els.messagesContainer.innerHTML = '';
+
+      session.messages.forEach((msg) => {
+        if (msg.role === 'user') {
+          appendUserBubble(msg.text);
+        } else {
+          appendAssistantBubble(msg, false);
+        }
+      });
+
+      scrollChatToBottom();
+    }
+
+    function appendUserBubble(text) {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'flex justify-end';
+      wrapper.innerHTML = `
+        <div class="max-w-[85%] sm:max-w-[75%] bg-[#F3F4F6] text-slate-900 px-4 py-3 rounded-2xl rounded-br-sm text-[14.5px] leading-relaxed">
+          ${escapeHtml(text)}
+        </div>
+      `;
+      els.messagesContainer.appendChild(wrapper);
+    }
+
+    function buildFormattedAnswerHtml(segments, citations, isStreamingCursor = false) {
+      let html = '';
+      segments.forEach((seg) => {
+        if (seg.type === 'text') {
+          const escaped = escapeHtml(seg.value).replace(/\n/g, '<br />');
+          html += seg.bold ? `<strong class="font-semibold text-slate-950">${escaped}</strong>` : escaped;
+        } else if (seg.type === 'cite') {
+          const cite = citations.find((c) => c.index === seg.index);
+          html += `<button
+            type="button"
+            data-cite-doc="${cite ? cite.docId : ''}"
+            data-cite-page="${cite ? cite.page : ''}"
+            data-cite-pasal="${cite ? escapeHtml(cite.pasal) : ''}"
+            data-cite-short="${cite ? escapeHtml(cite.docShort) : ''}"
+            data-cite-snippet="${cite ? escapeHtml(cite.snippet) : ''}"
+            class="inline-cite-btn inline-flex items-center justify-center align-baseline mx-0.5 px-1.5 py-0.2 rounded-full bg-sky-50 hover:bg-sky-600 text-sky-700 hover:text-white border border-sky-200/80 font-mono text-[11px] font-semibold transition cursor-pointer"
+          >${seg.index}</button>`;
+        }
+      });
+
+      if (isStreamingCursor) {
+        html += `<span class="streaming-cursor"></span>`;
+      }
+      return html;
+    }
+
+    function buildPlainCopyText(msg) {
+      let body = '';
+      msg.segments.forEach((seg) => {
+        if (seg.type === 'text') body += seg.value;
+        if (seg.type === 'cite') body += `[${seg.index}]`;
+      });
+      const refs = (msg.citations || [])
+        .map((c) => `[${c.index}] ${c.docShort} — ${c.pasal} (Hal. ${c.page})`)
+        .join('\n');
+      return `${body}\n\nDasar Hukum:\n${refs}\n\nCatatan: Ringkasan informatif dari TanyaPasal, bukan nasihat hukum.`;
+    }
+
+    function buildReasoningAccordionHtml(steps) {
+      if (!steps || steps.length === 0) return '';
+      const listItems = steps
+        .map(
+          (step) => `
+          <li class="flex items-start gap-2 text-xs text-slate-500">
+            <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-500 shrink-0 mt-0.5"></i>
+            <span>${escapeHtml(step)}</span>
+          </li>
+        `
+        )
+        .join('');
+
+      return `
+        <details class="group mb-2.5">
+          <summary class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200/70 text-[11.5px] font-medium text-slate-500 cursor-pointer list-none select-none transition">
+            <i data-lucide="cpu" class="w-3.5 h-3.5 text-sky-600"></i>
+            <span>Selesai memverifikasi ${steps.length} langkah RAG</span>
+            <i data-lucide="chevron-down" class="w-3 h-3 text-slate-400 group-open:rotate-180 transition-transform"></i>
+          </summary>
+          <ul class="mt-2 pl-3 border-l-2 border-slate-200 space-y-1.5 py-1">
+            ${listItems}
+          </ul>
+        </details>
+      `;
+    }
+
+    function appendAssistantBubble(msg, animateStream = false) {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'flex items-start gap-3.5';
+
+      const reasoningHtml = buildReasoningAccordionHtml(msg.reasoningSteps);
+
+      // Skenario B: TIDAK DITEMUKAN (Guardrail Anti-Halusinasi)
+      if (!msg.found) {
+        const chipsHtml = (msg.suggestedKeywords || [])
+          .map(
+            (kw) => `
+            <button
+              type="button"
+              data-suggest-kw="${escapeHtml(kw)}"
+              class="suggest-kw-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white hover:bg-rose-50 border border-rose-200 text-xs font-medium text-rose-800 transition cursor-pointer"
+            >
+              <i data-lucide="search" class="w-3 h-3"></i>
+              <span>${escapeHtml(kw)}</span>
+            </button>
+          `
+          )
+          .join('');
+
+        wrapper.innerHTML = `
+          <div class="w-7 h-7 rounded-lg bg-slate-900 text-white flex items-center justify-center shrink-0 mt-0.5">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-sky-400"></i>
+          </div>
+          <div class="flex-1 min-w-0 space-y-2">
+            ${reasoningHtml}
+            <div class="rounded-2xl bg-rose-50/70 border border-rose-200/80 p-4 sm:p-5 space-y-3.5">
+              <div class="flex items-start gap-2.5">
+                <i data-lucide="shield-x" class="w-5 h-5 text-rose-600 shrink-0 mt-0.5"></i>
+                <div class="space-y-1">
+                  <h3 class="text-sm font-bold text-rose-950">
+                    Tidak ditemukan dasar hukum yang relevan dalam korpus.
+                  </h3>
+                  <p class="text-[13.5px] text-rose-900/80 leading-relaxed">
+                    ${escapeHtml(msg.reason)}
+                  </p>
+                </div>
+              </div>
+
+              <div class="pt-2.5 border-t border-rose-200/60 space-y-2">
+                <div class="text-[11px] font-medium text-rose-800/80">
+                  Coba pertanyaan yang tercakup dalam korpus:
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  ${chipsHtml}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+        els.messagesContainer.appendChild(wrapper);
+        bindBubbleInteractions(wrapper, msg);
+        lucide.createIcons();
+        return;
+      }
+
+      // Skenario A: JAWABAN AI DENGAN PERPLEXITY-STYLE CITATION CARDS
+      const cardsHtml = (msg.citations || [])
+        .map(
+          (cite) => `
+          <button
+            type="button"
+            data-cite-doc="${cite.docId}"
+            data-cite-page="${cite.page}"
+            data-cite-pasal="${escapeHtml(cite.pasal)}"
+            class="citation-card-btn text-left p-3 rounded-xl bg-[#F9FAFB] hover:bg-sky-50/60 border border-slate-200/80 hover:border-sky-300 transition group flex flex-col justify-between gap-2 min-w-[220px] flex-1 cursor-pointer"
+          >
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-slate-900 group-hover:text-sky-700">
+                <span class="w-4 h-4 rounded-full bg-sky-600 text-white text-[10px] inline-flex items-center justify-center">${cite.index}</span>
+                <span>${escapeHtml(cite.docShort)}</span>
+              </span>
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-slate-400 group-hover:text-sky-600 shrink-0"></i>
+            </div>
+
+            <div class="font-mono text-[11.5px] text-slate-600">
+              ${escapeHtml(cite.pasal)} · <span class="text-sky-700 font-semibold">Hal. ${cite.page}</span>
+            </div>
+
+            <div class="pt-1">
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-50 border border-amber-200/70 text-[10px] font-medium text-amber-800">
+                <i data-lucide="alert-circle" class="w-3 h-3 text-amber-500"></i>
+                <span>Tahun ${cite.year} · Periksa perubahan terbaru</span>
+              </span>
+            </div>
+          </button>
+        `
+        )
+        .join('');
+
+      wrapper.innerHTML = `
+        <div class="w-7 h-7 rounded-lg bg-slate-900 text-white flex items-center justify-center shrink-0 mt-0.5">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-sky-400"></i>
+        </div>
+        <div class="flex-1 min-w-0 space-y-3.5">
+          ${reasoningHtml}
+
+          <!-- Jawaban AI Tanpa Kotak Berat (Clean Prose ala Claude/ChatGPT) -->
+          <div class="answer-body-text text-[15px] text-slate-800 leading-[1.72]">
+            ${animateStream ? '' : buildFormattedAnswerHtml(msg.segments, msg.citations, false)}
+          </div>
+
+          <!-- Kartu Sumber & Aksi Cepat -->
+          <div class="answer-footer-section ${animateStream ? 'hidden' : 'block'} space-y-3 pt-2">
+            <div class="flex items-center gap-1.5 text-xs font-semibold text-slate-500">
+              <i data-lucide="book-marked" class="w-3.5 h-3.5 text-sky-600"></i>
+              <span>Sumber Pasal Terkutip</span>
+            </div>
+
+            <div class="flex flex-col sm:flex-row flex-wrap gap-2.5">
+              ${cardsHtml}
+            </div>
+
+            <div class="pt-1 flex flex-wrap items-center justify-between gap-2">
+              <button
+                type="button"
+                class="copy-answer-btn inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg hover:bg-slate-100 text-slate-500 hover:text-slate-800 text-xs font-medium transition cursor-pointer"
+              >
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                <span>Salin Jawaban + Kutipan</span>
+              </button>
+
+              <span class="text-[11px] text-slate-400">
+                Ringkasan informatif, bukan nasihat hukum.
+              </span>
+            </div>
+          </div>
+        </div>
+      `;
+
+      els.messagesContainer.appendChild(wrapper);
+      lucide.createIcons();
+
+      if (animateStream) {
+        streamAssistantContent(wrapper, msg);
+      } else {
+        bindBubbleInteractions(wrapper, msg);
+      }
+    }
+
+    function streamAssistantContent(wrapper, msg) {
+      const bodyEl = wrapper.querySelector('.answer-body-text');
+      const footerEl = wrapper.querySelector('.answer-footer-section');
+
+      const tokens = [];
+      msg.segments.forEach((seg) => {
+        if (seg.type === 'text') {
+          const words = seg.value.split(/(\s+)/);
+          words.forEach((w) => {
+            if (w.length > 0) tokens.push({ type: 'text', value: w, bold: seg.bold });
+          });
+        } else {
+          tokens.push(seg);
+        }
+      });
+
+      let idx = 0;
+      const interval = setInterval(() => {
+        idx += 2;
+        const slice = tokens.slice(0, idx);
+        const isDone = idx >= tokens.length;
+
+        bodyEl.innerHTML = buildFormattedAnswerHtml(slice, msg.citations, !isDone);
+        scrollChatToBottom();
+
+        if (isDone) {
+          clearInterval(interval);
+          footerEl.classList.remove('hidden');
+          state.isStreaming = false;
+          els.btnSend.disabled = false;
+          bindBubbleInteractions(wrapper, msg);
+          lucide.createIcons();
+          scrollChatToBottom();
+        }
+      }, 26);
+    }
+
+    function bindBubbleInteractions(wrapper, msg) {
+      // Hover & Click pada inline citation [1], [2]
+      wrapper.querySelectorAll('.inline-cite-btn').forEach((btn) => {
+        btn.addEventListener('mouseenter', (e) => {
+          const docShort = btn.getAttribute('data-cite-short');
+          const pasal = btn.getAttribute('data-cite-pasal');
+          const page = btn.getAttribute('data-cite-page');
+          const snippet = btn.getAttribute('data-cite-snippet');
+          if (!docShort) return;
+
+          els.tooltipHeader.textContent = `${docShort} · ${pasal} (Hal. ${page})`;
+          els.tooltipSnippet.textContent = snippet;
+          els.citationHoverTooltip.classList.remove('hidden');
+
+          const rect = btn.getBoundingClientRect();
+          const topPos = Math.max(12, rect.top - els.citationHoverTooltip.offsetHeight - 8);
+          const leftPos = Math.min(window.innerWidth - 330, Math.max(12, rect.left - 40));
+          els.citationHoverTooltip.style.top = `${topPos}px`;
+          els.citationHoverTooltip.style.left = `${leftPos}px`;
+        });
+
+        btn.addEventListener('mouseleave', () => {
+          els.citationHoverTooltip.classList.add('hidden');
+        });
+
+        btn.addEventListener('click', () => {
+          els.citationHoverTooltip.classList.add('hidden');
+          const docId = btn.getAttribute('data-cite-doc');
+          const page = Number(btn.getAttribute('data-cite-page'));
+          const pasal = btn.getAttribute('data-cite-pasal');
+          openPdfCitation(docId, page, pasal);
+        });
+      });
+
+      // Klik pada kartu sumber kutipan
+      wrapper.querySelectorAll('.citation-card-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const docId = btn.getAttribute('data-cite-doc');
+          const page = Number(btn.getAttribute('data-cite-page'));
+          const pasal = btn.getAttribute('data-cite-pasal');
+          openPdfCitation(docId, page, pasal);
+        });
+      });
+
+      // Klik tombol salin
+      const copyBtn = wrapper.querySelector('.copy-answer-btn');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', () => {
+          copyTextToClipboard(buildPlainCopyText(msg));
+        });
+      }
+
+      // Klik saran kata kunci pada state Tidak Ditemukan
+      wrapper.querySelectorAll('.suggest-kw-btn').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const suggested = chip.getAttribute('data-suggest-kw');
+          handleSendQuestion(suggested);
+        });
+      });
+    }
+
+    function scrollChatToBottom() {
+      els.chatScrollArea.scrollTo({
+        top: els.chatScrollArea.scrollHeight,
+        behavior: 'smooth'
+      });
+    }
+
+    /**
+     * 10. SIMULASI PENCARIAN HIBRIDA & REASONING STEPS
+     */
+    function matchScenario(questionText) {
+      const q = questionText.toLowerCase();
+      let bestMatch = null;
+      let highestScore = 0;
+
+      RAG_SCENARIOS.forEach((sc) => {
+        let score = 0;
+        sc.keywords.forEach((kw) => {
+          if (q.includes(kw)) score += 1;
+        });
+        if (score > highestScore) {
+          highestScore = score;
+          bestMatch = sc;
+        }
+      });
+
+      if (bestMatch && bestMatch.found && state.selectedFilter !== 'all') {
+        const matchesFilter = bestMatch.requiredDocIds.includes(state.selectedFilter);
+        if (!matchesFilter) {
+          const selectedOptionText =
+            els.docFilterSelect.options[els.docFilterSelect.selectedIndex].text;
+          return {
+            found: false,
+            reasoningSteps: [
+              `Mencari dengan filter terkunci pada "${selectedOptionText}"`,
+              'Tidak ditemukan pasal relevan di dalam dokumen yang dipilih',
+              'Mengembalikan saran penghapusan filter agar pencarian mencakup 18 dokumen'
+            ],
+            reason: `Filter peraturan aktif dikunci pada "${selectedOptionText}". Pasal yang menjawab pertanyaan Anda tidak ditemukan di dalam dokumen tersebut. Ubah filter ke "Semua Peraturan (18)" untuk mencari di seluruh korpus.`,
+            suggestedKeywords: [
+              'Apa saja syarat dan batas waktu perpanjangan izin TUKS?',
+              'Berapa besaran tarif PNBP jasa labuh untuk kapal niaga dalam negeri?'
+            ]
+          };
+        }
+      }
+
+      if (bestMatch && highestScore > 0) {
+        return bestMatch;
+      }
+
+      return {
+        found: false,
+        reasoningSteps: [
+          'Mencari pasal relevan via Hybrid Search (pgvector + FTS) di 18 dokumen korpus',
+          'Tidak ada potongan pasal yang melampaui ambang batas relevansi',
+          'Guardrail aktif: menolak menjawab tanpa dasar hukum'
+        ],
+        reason:
+          'Tidak ditemukan potongan pasal yang relevan dalam korpus peraturan kepelabuhanan, perizinan perairan, dan tarif PNBP.',
+        suggestedKeywords: [
+          'Syarat perpanjangan izin TUKS',
+          'Tarif PNBP jasa labuh kapal',
+          'Batas waktu pengajuan perpanjangan dermaga'
+        ]
+      };
+    }
+
+    function handleSendQuestion(rawText) {
+      const text = rawText.trim();
+      if (!text || state.isStreaming) return;
+
+      const session = getActiveSession();
+      if (session.messages.length === 0) {
+        session.title = text.length > 34 ? text.slice(0, 34) + '...' : text;
+        session.updatedAt = 'Baru saja';
+      }
+
+      els.emptyStateView.classList.add('hidden');
+      els.messagesContainer.classList.remove('hidden');
+
+      session.messages.push({ role: 'user', text });
+      appendUserBubble(text);
+      renderSessionList();
+
+      els.chatInput.value = '';
+      els.chatInput.style.height = 'auto';
+      state.isStreaming = true;
+      els.btnSend.disabled = true;
+
+      // Indikator Thinking / Reasoning Steps bertahap ala Claude / DeepSeek / Perplexity
+      const loadingEl = document.createElement('div');
+      loadingEl.className = 'flex items-start gap-3.5';
+      loadingEl.innerHTML = `
+        <div class="w-7 h-7 rounded-lg bg-slate-900 text-white flex items-center justify-center shrink-0 mt-0.5">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-sky-400 animate-pulse"></i>
+        </div>
+        <div class="flex-1 space-y-2 py-1">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200/80 text-xs text-slate-600">
+            <i data-lucide="loader-2" class="w-3.5 h-3.5 text-sky-600 animate-spin"></i>
+            <span class="thinking-step-label font-medium">Mencari pasal relevan via Hybrid Search...</span>
+          </div>
+        </div>
+      `;
+      els.messagesContainer.appendChild(loadingEl);
+      lucide.createIcons();
+      scrollChatToBottom();
+
+      setTimeout(() => {
+        const labelEl = loadingEl.querySelector('.thinking-step-label');
+        if (labelEl) {
+          labelEl.textContent = 'Memverifikasi kutipan pasal & halaman PDF...';
+        }
+      }, 650);
+
+      setTimeout(() => {
+        loadingEl.remove();
+        const result = matchScenario(text);
+
+        if (result.found) {
+          const assistantMsg = {
+            role: 'assistant',
+            found: true,
+            reasoningSteps: result.reasoningSteps,
+            segments: result.segments,
+            citations: result.citations
+          };
+          session.messages.push(assistantMsg);
+          appendAssistantBubble(assistantMsg, true);
+        } else {
+          const assistantMsg = {
+            role: 'assistant',
+            found: false,
+            reasoningSteps: result.reasoningSteps,
+            reason: result.reason,
+            suggestedKeywords: result.suggestedKeywords
+          };
+          session.messages.push(assistantMsg);
+          appendAssistantBubble(assistantMsg, false);
+          state.isStreaming = false;
+          els.btnSend.disabled = false;
+          scrollChatToBottom();
+        }
+      }, 1300);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    /**
+     * 11. EVENT LISTENERS & INISIALISASI
+     */
+    els.btnCollapseSidebarDesktop.addEventListener('click', () => toggleDesktopSidebar(true));
+    els.btnExpandSidebar.addEventListener('click', () => {
+      if (window.innerWidth >= 1024) {
+        toggleDesktopSidebar(false);
+      } else {
+        openMobileSidebar();
+      }
+    });
+    els.btnCloseSidebarMobile.addEventListener('click', closeMobileSidebar);
+    els.sidebarBackdrop.addEventListener('click', closeMobileSidebar);
+
+    // Shortcut Cmd/Ctrl + K untuk Percakapan Baru
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        els.btnNewChat.click();
+      }
+    });
+
+    els.btnNewChat.addEventListener('click', () => {
+      if (state.isStreaming) return;
+      const newId = 'session-' + Date.now();
+      state.sessions.unshift({
+        id: newId,
+        title: 'Percakapan Baru',
+        updatedAt: 'Baru saja',
+        messages: []
+      });
+      state.activeSessionId = newId;
+      closeMobileSidebar();
+      renderSessionList();
+      renderActiveSession();
+      els.chatInput.focus();
+    });
+
+    els.docFilterSelect.addEventListener('change', (e) => {
+      state.selectedFilter = e.target.value;
+      const label = e.target.options[e.target.selectedIndex].text;
+      showToast(`Filter aktif: ${label}`);
+    });
+
+    document.querySelectorAll('.sample-question-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const q = btn.getAttribute('data-sample-question');
+        handleSendQuestion(q);
+      });
+    });
+
+    els.chatForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      handleSendQuestion(els.chatInput.value);
+    });
+
+    els.chatInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        handleSendQuestion(els.chatInput.value);
+      }
+    });
+
+    els.chatInput.addEventListener('input', () => {
+      els.chatInput.style.height = 'auto';
+      els.chatInput.style.height = Math.min(els.chatInput.scrollHeight, 144) + 'px';
+    });
+
+    // Kontrol Panel PDF Artifact
+    els.btnTogglePdfTop.addEventListener('click', () => {
+      if (state.pdfOpen) {
+        closePdfPanel();
+      } else {
+        openPdfCitation(state.activePdfDocId, state.activePdfPage, state.activeCitedPasal);
+      }
+    });
+    els.btnClosePdf.addEventListener('click', closePdfPanel);
+    els.btnClosePdfMobile.addEventListener('click', closePdfPanel);
+
+    els.btnPrevPage.addEventListener('click', () => {
+      if (state.activePdfPage > 1) {
+        state.activePdfPage -= 1;
+        state.activeCitedPasal = '';
+        renderPdfPage();
+      }
+    });
+
+    els.btnNextPage.addEventListener('click', () => {
+      const doc = PDF_DOCUMENTS[state.activePdfDocId];
+      if (doc && state.activePdfPage < doc.totalPages) {
+        state.activePdfPage += 1;
+        state.activeCitedPasal = '';
+        renderPdfPage();
+      }
+    });
+
+    els.btnZoomIn.addEventListener('click', () => {
+      if (state.pdfZoom < 130) {
+        state.pdfZoom += 10;
+        els.pdfZoomLabel.textContent = state.pdfZoom + '%';
+        els.pdfPageSheet.style.transform = `scale(${state.pdfZoom / 100})`;
+      }
+    });
+
+    els.btnZoomOut.addEventListener('click', () => {
+      if (state.pdfZoom > 80) {
+        state.pdfZoom -= 10;
+        els.pdfZoomLabel.textContent = state.pdfZoom + '%';
+        els.pdfPageSheet.style.transform = `scale(${state.pdfZoom / 100})`;
+      }
+    });
+
+    els.btnDownloadPdf.addEventListener('click', () => {
+      const doc = PDF_DOCUMENTS[state.activePdfDocId];
+      showToast(`Mengunduh ${doc ? doc.shortTitle : 'PDF'}...`);
+    });
+
+    // Modal Daftar Peraturan Korpus
+    function openCorpusModal() {
+      els.corpusModal.classList.remove('hidden');
+      els.corpusModal.classList.add('flex');
+    }
+    function closeCorpusModal() {
+      els.corpusModal.classList.add('hidden');
+      els.corpusModal.classList.remove('flex');
+    }
+    els.btnOpenCorpusModal.addEventListener('click', openCorpusModal);
+    els.btnCloseCorpusModal.addEventListener('click', closeCorpusModal);
+    els.btnDoneCorpusModal.addEventListener('click', closeCorpusModal);
+    els.corpusModal.addEventListener('click', (e) => {
+      if (e.target === els.corpusModal) closeCorpusModal();
+    });
+
+    // Inisialisasi awal
+    renderSessionList();
+    renderCorpusModalTable();
+    renderActiveSession();
+    lucide.createIcons();
+  </script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Local corpus PDFs & generated outputs (downloaded from JDIH)
+data/pdfs/*.pdf
+data/eval_results/*.csv
+*.tmp
+
+# Node / Frontend (untuk fase R4)
+node_modules/
+dist/
+.vite/
+
+# OS
+.DS_Store
+Thumbs.db
