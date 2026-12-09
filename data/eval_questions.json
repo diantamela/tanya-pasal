@@ -19,11 +19,10 @@
       "is_trap": false,
       "question": "Dokumen teknis apa saja yang wajib dilampirkan saat perpanjangan izin TUKS melalui OSS?",
       "expected_doc_ids": [
-        "PM-52-2021",
-        "PP-31-2021"
+        "PM-20-2017"
       ],
-      "expected_pasal": "TBD_ON_PDF",
-      "needs_pdf_verification": true
+      "expected_pasal": "Pasal 11 Ayat (3)",
+      "needs_pdf_verification": false
     },
     {
       "id": "Q03",
@@ -31,10 +30,10 @@
       "is_trap": false,
       "question": "Berapa lama masa berlaku maksimal perizinan berusaha Terminal untuk Kepentingan Sendiri (TUKS)?",
       "expected_doc_ids": [
-        "PP-31-2021"
+        "PM-20-2017"
       ],
-      "expected_pasal": "TBD_ON_PDF",
-      "needs_pdf_verification": true
+      "expected_pasal": "Pasal 11 Ayat (1)",
+      "needs_pdf_verification": false
     },
     {
       "id": "Q04",
