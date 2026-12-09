@@ -69,6 +69,43 @@ export function MessageBubble({
     });
   };
 
+  const renderContent = (text: string) => {
+    const lines = text.split('\n');
+    const blocks: Array<{ type: 'list'; items: string[] } | { type: 'line'; text: string }> = [];
+
+    for (const line of lines) {
+      const bulletMatch = /^\s*[*-]\s+(.*)$/.exec(line);
+      if (bulletMatch) {
+        const last = blocks[blocks.length - 1];
+        if (last && last.type === 'list') {
+          last.items.push(bulletMatch[1]);
+        } else {
+          blocks.push({ type: 'list', items: [bulletMatch[1]] });
+        }
+      } else {
+        blocks.push({ type: 'line', text: line });
+      }
+    }
+
+    return blocks.map((block, idx) => {
+      if (block.type === 'list') {
+        return (
+          <ul key={idx} className="list-disc pl-5 space-y-1 my-1.5">
+            {block.items.map((item, i) => (
+              <li key={i}>{renderTextWithInlineCitations(item)}</li>
+            ))}
+          </ul>
+        );
+      }
+      return (
+        <span key={idx}>
+          {renderTextWithInlineCitations(block.text)}
+          {'\n'}
+        </span>
+      );
+    });
+  };
+
   return (
     <div className="flex items-start gap-3">
       <div className="w-7 h-7 rounded-lg bg-slate-900 text-white flex items-center justify-center shrink-0 mt-0.5">
@@ -121,7 +158,7 @@ export function MessageBubble({
           </div>
         ) : (
           <div className="text-[15px] leading-relaxed text-slate-800 whitespace-pre-wrap">
-            {renderTextWithInlineCitations(message.content)}
+            {renderContent(message.content)}
             {message.isStreaming && (
               <span className="inline-block w-2 h-2 ml-1 rounded-full bg-sky-600 animate-pulse" />
             )}
