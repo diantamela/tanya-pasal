@@ -35,6 +35,7 @@ class Settings(BaseSettings):
 
     similarity_threshold: float = Field(default=0.65, alias="SIMILARITY_THRESHOLD")
     rate_limit_per_minute: int = Field(default=20, alias="RATE_LIMIT_PER_MINUTE")
+    api_key: str | None = Field(default=None, alias="API_KEY")
     cors_origins: str = Field(
         default="http://localhost:5173,http://127.0.0.1:5173",
         alias="CORS_ORIGINS",

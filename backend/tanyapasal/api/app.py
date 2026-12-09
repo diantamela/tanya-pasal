@@ -8,7 +8,7 @@ import re
 from collections.abc import Iterator
 from pathlib import Path
 
-from fastapi import Depends, FastAPI, HTTPException, Request, status
+from fastapi import Depends, FastAPI, Header, HTTPException, Request, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, StreamingResponse
 from pydantic import BaseModel, Field
@@ -118,6 +118,13 @@ def create_app(
                 detail="Terlalu banyak permintaan dari alamat Anda. Coba lagi dalam 1 menit.",
             )
 
+    def _check_api_key(x_api_key: str | None = Header(default=None)) -> None:
+        if cfg.api_key and x_api_key != cfg.api_key:
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="API key tidak valid atau tidak disertakan.",
+            )
+
     def _require_service() -> TanyaPasalService:
         if resolved_service is None:
             raise HTTPException(
@@ -207,7 +214,7 @@ def create_app(
     @app.post(
         "/api/chat",
         response_model=ChatResponse,
-        dependencies=[Depends(_check_rate_limit)],
+        dependencies=[Depends(_check_rate_limit), Depends(_check_api_key)],
     )
     def chat(payload: ChatRequest) -> ChatResponse:
         rag_service = _require_service()
@@ -228,7 +235,7 @@ def create_app(
 
     @app.post(
         "/api/chat/stream",
-        dependencies=[Depends(_check_rate_limit)],
+        dependencies=[Depends(_check_rate_limit), Depends(_check_api_key)],
     )
     def chat_stream(payload: ChatRequest) -> StreamingResponse:
         rag_service = _require_service()
