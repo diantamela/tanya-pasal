@@ -1,7 +1,7 @@
 {
   "version": "1.0",
   "corpus_name": "Korpus Regulasi Kepelabuhanan, Perizinan Perairan & PNBP (TanyaPasal MVP)",
-  "notes": "Sinkron dengan daftar 18 dokumen pada prototipe UI. Unduh PDF asli dari JDIH (peraturan.bpk.go.id / jdih.dephub.go.id) ke path local_pdf sebelum menjalankan ingest.",
+  "notes": "15 dokumen terverifikasi dari daftar awal 18 pada prototipe UI; 3 entri (PM-15-2022, KP-DJPL-342-2022, SE-HUBLA-14-2023) dihapus karena tidak ditemukan di JDIH dengan judul yang cocok. Unduh PDF asli dari JDIH (peraturan.bpk.go.id / jdih.dephub.go.id) ke path local_pdf sebelum menjalankan ingest.",
   "documents": [
     {
       "id": "PP-31-2021",
@@ -134,32 +134,6 @@
       "downloaded": false
     },
     {
-      "id": "PM-15-2022",
-      "code": "PM No. 15 Tahun 2022",
-      "jenis": "PM",
-      "nomor": "15",
-      "tahun": 2022,
-      "judul": "Tata Cara Pemungutan dan Penyetoran PNBP di Lingkungan Kementerian Perhubungan",
-      "topik": "Tarif PNBP",
-      "status_peraturan": "berlaku",
-      "local_pdf": "data/pdfs/PM-15-2022.pdf",
-      "jdih_query": "Peraturan Menteri Perhubungan Nomor PM 15 Tahun 2022",
-      "downloaded": false
-    },
-    {
-      "id": "KP-DJPL-342-2022",
-      "code": "KP DJPL No. 342/2022",
-      "jenis": "KP",
-      "nomor": "342",
-      "tahun": 2022,
-      "judul": "Petunjuk Teknis Verifikasi Lapangan Perpanjangan Izin TUKS",
-      "topik": "Perizinan Perairan",
-      "status_peraturan": "berlaku",
-      "local_pdf": "data/pdfs/KP-DJPL-342-2022.pdf",
-      "jdih_query": "Keputusan Dirjen Hubla Nomor KP 342 Tahun 2022",
-      "downloaded": false
-    },
-    {
       "id": "PM-20-2017",
       "code": "PM No. 20 Tahun 2017",
       "jenis": "PM",
@@ -222,19 +196,6 @@
       "status_peraturan": "berlaku",
       "local_pdf": "data/pdfs/PM-93-2013.pdf",
       "jdih_query": "Peraturan Menteri Perhubungan Nomor PM 93 Tahun 2013",
-      "downloaded": false
-    },
-    {
-      "id": "SE-HUBLA-14-2023",
-      "code": "SE Dirjen Hubla No. 14/2023",
-      "jenis": "SE",
-      "nomor": "14",
-      "tahun": 2023,
-      "judul": "Pedoman Pemeriksaan Kelengkapan Dokumen Lingkungan Dermaga",
-      "topik": "Perizinan Perairan",
-      "status_peraturan": "berlaku",
-      "local_pdf": "data/pdfs/SE-HUBLA-14-2023.pdf",
-      "jdih_query": "Surat Edaran Dirjen Perhubungan Laut Nomor 14 Tahun 2023",
       "downloaded": false
     }
   ]

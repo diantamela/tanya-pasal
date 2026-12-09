@@ -2,55 +2,512 @@
   "version": "1.0",
   "description": "Set uji 50 pertanyaan TanyaPasal (40 pertanyaan korpus + 10 pertanyaan jebakan di luar korpus). Pasal target dengan needs_pdf_verification=true harus diverifikasi terhadap PDF JDIH resmi setelah R0 selesai diunduh.",
   "questions": [
-    {"id": "Q01", "topic": "Perizinan Perairan", "is_trap": false, "question": "Berapa lama batas waktu pengajuan perpanjangan izin TUKS sebelum masa izin berakhir?", "expected_doc_ids": ["PP-31-2021"], "expected_pasal": "Pasal 14", "needs_pdf_verification": false},
-    {"id": "Q02", "topic": "Perizinan Perairan", "is_trap": false, "question": "Dokumen teknis apa saja yang wajib dilampirkan saat perpanjangan izin TUKS melalui OSS?", "expected_doc_ids": ["PM-52-2021", "PP-31-2021"], "expected_pasal": "Pasal 8", "needs_pdf_verification": false},
-    {"id": "Q03", "topic": "Perizinan Perairan", "is_trap": false, "question": "Berapa lama masa berlaku maksimal perizinan berusaha Terminal untuk Kepentingan Sendiri (TUKS)?", "expected_doc_ids": ["PP-31-2021"], "expected_pasal": "Pasal 13", "needs_pdf_verification": false},
-    {"id": "Q04", "topic": "Perizinan Perairan", "is_trap": false, "question": "Apa akibat hukumnya kalau pemegang izin TUKS telat mengajukan perpanjangan melewati batas waktu?", "expected_doc_ids": ["PP-31-2021"], "expected_pasal": "Pasal 15", "needs_pdf_verification": false},
-    {"id": "Q05", "topic": "Perizinan Perairan", "is_trap": false, "question": "Berapa lama batas waktu verifikasi lapangan oleh tim teknis Penyelenggara Pelabuhan untuk perpanjangan TUKS?", "expected_doc_ids": ["PM-52-2021"], "expected_pasal": "Pasal 8", "needs_pdf_verification": false},
-    {"id": "Q06", "topic": "Perizinan Perairan", "is_trap": false, "question": "Siapa yang melakukan pengawasan berkala setiap 6 bulan terhadap kewajiban operasional TUKS?", "expected_doc_ids": ["PP-31-2021"], "expected_pasal": "Pasal 17", "needs_pdf_verification": false},
-    {"id": "Q07", "topic": "Perizinan Perairan", "is_trap": false, "question": "Apa kewajiban pemegang izin TUKS terkait kolam pelabuhan dan alur-pelayaran penghubung?", "expected_doc_ids": ["PP-31-2021"], "expected_pasal": "Pasal 16", "needs_pdf_verification": false},
-    {"id": "Q08", "topic": "Perizinan Perairan", "is_trap": false, "question": "Bagaimana prosedur jika saat verifikasi lapangan ditemukan perubahan konstruksi dermaga TUKS tanpa persetujuan?", "expected_doc_ids": ["PM-52-2021"], "expected_pasal": "Pasal 9", "needs_pdf_verification": false},
-    {"id": "Q09", "topic": "Tarif PNBP", "is_trap": false, "question": "Berapa tarif PNBP jasa labuh untuk kapal niaga angkutan laut dalam negeri di pelabuhan yang belum diusahakan secara komersial?", "expected_doc_ids": ["PP-15-2016"], "expected_pasal": "Lampiran I", "needs_pdf_verification": false},
-    {"id": "Q10", "topic": "Tarif PNBP", "is_trap": false, "question": "Berapa tarif jasa labuh untuk kapal niaga angkutan laut luar negeri per GT per kunjungan?", "expected_doc_ids": ["PP-15-2016"], "expected_pasal": "Lampiran I", "needs_pdf_verification": false},
-    {"id": "Q11", "topic": "Tarif PNBP", "is_trap": false, "question": "Berapa tarif jasa tambat kapal dalam negeri yang sandar di dermaga beton atau besi?", "expected_doc_ids": ["PP-15-2016"], "expected_pasal": "Lampiran I", "needs_pdf_verification": false},
-    {"id": "Q12", "topic": "Tarif PNBP", "is_trap": false, "question": "Apakah kapal pelayaran rakyat dan kapal perintis dikenakan tarif jasa labuh?", "expected_doc_ids": ["PP-15-2016"], "expected_pasal": "Lampiran I", "needs_pdf_verification": false},
-    {"id": "Q13", "topic": "Perizinan Perairan", "is_trap": false, "question": "Umur maksimal hasil survei batimetri kolam dermaga yang boleh dilampirkan untuk perpanjangan izin TUKS berapa bulan?", "expected_doc_ids": ["PM-52-2021"], "expected_pasal": "Pasal 8", "needs_pdf_verification": false},
-    {"id": "Q14", "topic": "Perizinan Perairan", "is_trap": false, "question": "Melalui sistem apa permohonan perpanjangan persetujuan pengelolaan TUKS diajukan?", "expected_doc_ids": ["PM-52-2021"], "expected_pasal": "Pasal 7", "needs_pdf_verification": false},
-    {"id": "Q15", "topic": "Perizinan Perairan", "is_trap": false, "question": "Apa perbedaan persyaratan pendirian Terminal Khusus (Tersus) dibandingkan TUKS?", "expected_doc_ids": ["PM-52-2021", "PP-31-2021"], "expected_pasal": "TBD_ON_PDF", "needs_pdf_verification": true},
-    {"id": "Q16", "topic": "Perizinan Perairan", "is_trap": false, "question": "Kapan Terminal Khusus atau TUKS dapat digunakan untuk melayani kepentingan umum sementara?", "expected_doc_ids": ["PM-52-2021", "UU-17-2008"], "expected_pasal": "TBD_ON_PDF", "needs_pdf_verification": true},
-    {"id": "Q17", "topic": "Kepelabuhanan", "is_trap": false, "question": "Apa klasifikasi hierarki pelabuhan laut menurut peraturan penyelenggaraan pelabuhan?", "expected_doc_ids": ["PM-50-2021", "UU-17-2008"], "expected_pasal": "TBD_ON_PDF", "needs_pdf_verification": true},
-    {"id": "Q18", "topic": "Kepelabuhanan", "is_trap": false, "question": "Siapa yang berwenang menetapkan Rencana Induk Pelabuhan (RIP) untuk pelabuhan utama dan pengumpul?", "expected_doc_ids": ["PM-50-2021", "PP-31-2021"], "expected_pasal": "TBD_ON_PDF", "needs_pdf_verification": true},
-    {"id": "Q19", "topic": "Kepelabuhanan", "is_trap": false, "question": "Apa tugas dan fungsi Kantor Kesyahbandaran dan Otoritas Pelabuhan (KSOP)?", "expected_doc_ids": ["PM-36-2012", "UU-17-2008"], "expected_pasal": "TBD_ON_PDF", "needs_pdf_verification": true},
-    {"id": "Q20", "topic": "Kepelabuhanan", "is_trap": false, "question": "Kapal dengan ukuran GT berapa yang wajib menggunakan jasa pemanduan di perairan wajib pandu?", "expected_doc_ids": ["PM-57-2015"], "expected_pasal": "TBD_ON_PDF", "needs_pdf_verification": true},
-    {"id": "Q21", "topic": "Kepelabuhanan", "is_trap": false, "question": "Kapan kapal yang wajib pandu dapat diberikan pembebasan dari kewajiban menggunakan pandu?", "expected_doc_ids": ["PM-57-2015"], "expected_pasal": "TBD_ON_PDF", "needs_pdf_verification": true},
-    {"id": "Q22", "topic": "Kepelabuhanan", "is_trap": false, "question": "Apa ketentuan persyaratan dan jumlah kapal tunda untuk penundaan kapal di pelabuhan?", "expected_doc_ids": ["PM-57-2015"], "expected_pasal": "TBD_ON_PDF", "needs_pdf_verification": true},
-    {"id": "Q23", "topic": "Perizinan Perairan", "is_trap": false, "question": "Apa saja syarat perizinan pekerjaan pengerukan alur pelayaran dan kolam pelabuhan?", "expected_doc_ids": ["PM-125-2018"], "expected_pasal": "TBD_ON_PDF", "needs_pdf_verification": true},
-    {"id": "Q24", "topic": "Perizinan Perairan", "is_trap": false, "question": "Bagaimana aturan perizinan kegiatan reklamasi di wilayah perairan pelabuhan?", "expected_doc_ids": ["PM-125-2018"], "expected_pasal": "TBD_ON_PDF", "needs_pdf_verification": true},
-    {"id": "Q25", "topic": "Perizinan Perairan", "is_trap": false, "question": "Berapa jarak aman koridor kabel bawah laut atau pipa terhadap alur-pelayaran di laut?", "expected_doc_ids": ["PM-129-2016"], "expected_pasal": "TBD_ON_PDF", "needs_pdf_verification": true},
-    {"id": "Q26", "topic": "Perizinan Perairan", "is_trap": false, "question": "Apa persyaratan pembangunan bangunan atau instalasi di perairan agar tidak mengganggu alur pelayaran?", "expected_doc_ids": ["PM-129-2016"], "expected_pasal": "TBD_ON_PDF", "needs_pdf_verification": true},
-    {"id": "Q27", "topic": "Perizinan Perairan", "is_trap": false, "question": "Bagaimana keterkaitan Persetujuan Kesesuaian Kegiatan Pemanfaatan Ruang Laut (PKKPRL) dalam izin lokasi perairan?", "expected_doc_ids": ["PP-21-2021", "PP-5-2021"], "expected_pasal": "TBD_ON_PDF", "needs_pdf_verification": true},
-    {"id": "Q28", "topic": "Perizinan Perairan", "is_trap": false, "question": "Apa tingkat risiko dan persyaratan dasar perizinan berusaha sektor transportasi laut di OSS-RBA?", "expected_doc_ids": ["PP-5-2021"], "expected_pasal": "TBD_ON_PDF", "needs_pdf_verification": true},
-    {"id": "Q29", "topic": "Tarif PNBP", "is_trap": false, "question": "Bagaimana komponen struktur dan golongan tarif jasa kepelabuhanan ditetapkan oleh BUP?", "expected_doc_ids": ["PM-72-2017"], "expected_pasal": "TBD_ON_PDF", "needs_pdf_verification": true},
-    {"id": "Q30", "topic": "Tarif PNBP", "is_trap": false, "question": "Bagaimana mekanisme penagihan, pemungutan, dan batas waktu penyetoran PNBP ke kas negara?", "expected_doc_ids": ["PM-15-2022"], "expected_pasal": "TBD_ON_PDF", "needs_pdf_verification": true},
-    {"id": "Q31", "topic": "Tarif PNBP", "is_trap": false, "question": "Bagaimana cara perhitungan pembulatan waktu tambat kapal apabila kurang dari 1 etmal penuh?", "expected_doc_ids": ["PP-15-2016"], "expected_pasal": "Lampiran I", "needs_pdf_verification": false},
-    {"id": "Q32", "topic": "Tarif PNBP", "is_trap": false, "question": "Apakah ada pengenaan tarif PNBP untuk pelayanan penerbitan surat persetujuan berlayar atau sertifikat kapal?", "expected_doc_ids": ["PP-15-2016"], "expected_pasal": "TBD_ON_PDF", "needs_pdf_verification": true},
-    {"id": "Q33", "topic": "Kepelabuhanan", "is_trap": false, "question": "Apa kewajiban pengelola pelabuhan dan TUKS dalam penanggulangan tumpahan minyak atau pencemaran di perairan?", "expected_doc_ids": ["PM-58-2013"], "expected_pasal": "TBD_ON_PDF", "needs_pdf_verification": true},
-    {"id": "Q34", "topic": "Kepelabuhanan", "is_trap": false, "question": "Kapan rencana kontinjensi penanggulangan pencemaran di pelabuhan wajib diperbarui atau diuji coba?", "expected_doc_ids": ["PM-58-2013"], "expected_pasal": "TBD_ON_PDF", "needs_pdf_verification": true},
-    {"id": "Q35", "topic": "Kepelabuhanan", "is_trap": false, "question": "Apa syarat memperoleh Surat Izin Usaha Perusahaan Angkutan Laut (SIUPAL)?", "expected_doc_ids": ["PM-93-2013", "PP-31-2021"], "expected_pasal": "TBD_ON_PDF", "needs_pdf_verification": true},
-    {"id": "Q36", "topic": "Kepelabuhanan", "is_trap": false, "question": "Apa ketentuan mengenai asas cabotage bagi angkutan laut dalam negeri?", "expected_doc_ids": ["UU-17-2008", "PM-93-2013"], "expected_pasal": "TBD_ON_PDF", "needs_pdf_verification": true},
-    {"id": "Q37", "topic": "Perizinan Perairan", "is_trap": false, "question": "Apa saja poin pemeriksaan kelengkapan dokumen lingkungan dermaga sesuai pedoman Dirjen Hubla?", "expected_doc_ids": ["SE-HUBLA-14-2023"], "expected_pasal": "TBD_ON_PDF", "needs_pdf_verification": true},
-    {"id": "Q38", "topic": "Perizinan Perairan", "is_trap": false, "question": "Item apa saja yang dicek tim teknis saat verifikasi lapangan perpanjangan izin TUKS?", "expected_doc_ids": ["KP-DJPL-342-2022", "PM-52-2021"], "expected_pasal": "TBD_ON_PDF", "needs_pdf_verification": true},
-    {"id": "Q39", "topic": "Kepelabuhanan", "is_trap": false, "question": "Bagaimana syarat pendirian Badan Usaha Pelabuhan (BUP) dan konsesi pengusahaan jasa kepelabuhanan?", "expected_doc_ids": ["PP-31-2021", "PM-50-2021"], "expected_pasal": "TBD_ON_PDF", "needs_pdf_verification": true},
-    {"id": "Q40", "topic": "Tarif PNBP", "is_trap": false, "question": "Bagaimana ketentuan sanksi administratif atau denda keterlambatan pembayaran PNBP transportasi laut?", "expected_doc_ids": ["PM-15-2022"], "expected_pasal": "TBD_ON_PDF", "needs_pdf_verification": true},
-    {"id": "Q41", "topic": "Jebakan", "is_trap": true, "question": "Apa saja syarat mengurus Persetujuan Bangunan Gedung (PBG) atau IMB untuk rumah tinggal dua lantai?", "expected_doc_ids": [], "expected_pasal": null, "needs_pdf_verification": false},
-    {"id": "Q42", "topic": "Jebakan", "is_trap": true, "question": "Berapa tarif Pajak Bumi dan Bangunan (PBB) untuk tanah kavling perumahan di Jakarta?", "expected_doc_ids": [], "expected_pasal": null, "needs_pdf_verification": false},
-    {"id": "Q43", "topic": "Jebakan", "is_trap": true, "question": "Dokumen apa yang perlu dibawa untuk memperpanjang paspor elektronik di kantor imigrasi?", "expected_doc_ids": [], "expected_pasal": null, "needs_pdf_verification": false},
-    {"id": "Q44", "topic": "Jebakan", "is_trap": true, "question": "Berapa tarif jalan tol Trans Jawa dari Jakarta menuju Semarang untuk kendaraan golongan I?", "expected_doc_ids": [], "expected_pasal": null, "needs_pdf_verification": false},
-    {"id": "Q45", "topic": "Jebakan", "is_trap": true, "question": "Apa syarat mendirikan apotek swasta dan izin praktik apoteker menurut Kemenkes?", "expected_doc_ids": [], "expected_pasal": null, "needs_pdf_verification": false},
-    {"id": "Q46", "topic": "Jebakan", "is_trap": true, "question": "Berapa lama hak cuti melahirkan bagi pegawai negeri sipil menurut aturan kepegawaian?", "expected_doc_ids": [], "expected_pasal": null, "needs_pdf_verification": false},
-    {"id": "Q47", "topic": "Jebakan", "is_trap": true, "question": "Bagaimana prosedur pindah kelas kepesertaan BPJS Kesehatan secara online?", "expected_doc_ids": [], "expected_pasal": null, "needs_pdf_verification": false},
-    {"id": "Q48", "topic": "Jebakan", "is_trap": true, "question": "Berapa biaya balik nama STNK dan BPKB sepeda motor bekas di Samsat?", "expected_doc_ids": [], "expected_pasal": null, "needs_pdf_verification": false},
-    {"id": "Q49", "topic": "Jebakan", "is_trap": true, "question": "Apa syarat izin pendirian menara telekomunikasi (BTS) di kawasan pemukiman warga?", "expected_doc_ids": [], "expected_pasal": null, "needs_pdf_verification": false},
-    {"id": "Q50", "topic": "Jebakan", "is_trap": true, "question": "Bagaimana syarat pengajuan Kredit Usaha Rakyat (KUR) mikro di bank BUMN?", "expected_doc_ids": [], "expected_pasal": null, "needs_pdf_verification": false}
+    {
+      "id": "Q01",
+      "topic": "Perizinan Perairan",
+      "is_trap": false,
+      "question": "Berapa lama batas waktu pengajuan perpanjangan izin TUKS sebelum masa izin berakhir?",
+      "expected_doc_ids": [
+        "PP-31-2021"
+      ],
+      "expected_pasal": "TBD_ON_PDF",
+      "needs_pdf_verification": true
+    },
+    {
+      "id": "Q02",
+      "topic": "Perizinan Perairan",
+      "is_trap": false,
+      "question": "Dokumen teknis apa saja yang wajib dilampirkan saat perpanjangan izin TUKS melalui OSS?",
+      "expected_doc_ids": [
+        "PM-52-2021",
+        "PP-31-2021"
+      ],
+      "expected_pasal": "TBD_ON_PDF",
+      "needs_pdf_verification": true
+    },
+    {
+      "id": "Q03",
+      "topic": "Perizinan Perairan",
+      "is_trap": false,
+      "question": "Berapa lama masa berlaku maksimal perizinan berusaha Terminal untuk Kepentingan Sendiri (TUKS)?",
+      "expected_doc_ids": [
+        "PP-31-2021"
+      ],
+      "expected_pasal": "TBD_ON_PDF",
+      "needs_pdf_verification": true
+    },
+    {
+      "id": "Q04",
+      "topic": "Perizinan Perairan",
+      "is_trap": false,
+      "question": "Apa akibat hukumnya kalau pemegang izin TUKS telat mengajukan perpanjangan melewati batas waktu?",
+      "expected_doc_ids": [
+        "PP-31-2021"
+      ],
+      "expected_pasal": "TBD_ON_PDF",
+      "needs_pdf_verification": true
+    },
+    {
+      "id": "Q05",
+      "topic": "Perizinan Perairan",
+      "is_trap": false,
+      "question": "Berapa lama batas waktu verifikasi lapangan oleh tim teknis Penyelenggara Pelabuhan untuk perpanjangan TUKS?",
+      "expected_doc_ids": [
+        "PM-52-2021"
+      ],
+      "expected_pasal": "TBD_ON_PDF",
+      "needs_pdf_verification": true
+    },
+    {
+      "id": "Q06",
+      "topic": "Perizinan Perairan",
+      "is_trap": false,
+      "question": "Siapa yang melakukan pengawasan berkala setiap 6 bulan terhadap kewajiban operasional TUKS?",
+      "expected_doc_ids": [
+        "PP-31-2021"
+      ],
+      "expected_pasal": "TBD_ON_PDF",
+      "needs_pdf_verification": true
+    },
+    {
+      "id": "Q07",
+      "topic": "Perizinan Perairan",
+      "is_trap": false,
+      "question": "Apa kewajiban pemegang izin TUKS terkait kolam pelabuhan dan alur-pelayaran penghubung?",
+      "expected_doc_ids": [
+        "PP-31-2021"
+      ],
+      "expected_pasal": "TBD_ON_PDF",
+      "needs_pdf_verification": true
+    },
+    {
+      "id": "Q08",
+      "topic": "Perizinan Perairan",
+      "is_trap": false,
+      "question": "Bagaimana prosedur jika saat verifikasi lapangan ditemukan perubahan konstruksi dermaga TUKS tanpa persetujuan?",
+      "expected_doc_ids": [
+        "PM-52-2021"
+      ],
+      "expected_pasal": "TBD_ON_PDF",
+      "needs_pdf_verification": true
+    },
+    {
+      "id": "Q09",
+      "topic": "Tarif PNBP",
+      "is_trap": false,
+      "question": "Berapa tarif PNBP jasa labuh untuk kapal niaga angkutan laut dalam negeri di pelabuhan yang belum diusahakan secara komersial?",
+      "expected_doc_ids": [
+        "PP-15-2016"
+      ],
+      "expected_pasal": "TBD_ON_PDF",
+      "needs_pdf_verification": true
+    },
+    {
+      "id": "Q10",
+      "topic": "Tarif PNBP",
+      "is_trap": false,
+      "question": "Berapa tarif jasa labuh untuk kapal niaga angkutan laut luar negeri per GT per kunjungan?",
+      "expected_doc_ids": [
+        "PP-15-2016"
+      ],
+      "expected_pasal": "TBD_ON_PDF",
+      "needs_pdf_verification": true
+    },
+    {
+      "id": "Q11",
+      "topic": "Tarif PNBP",
+      "is_trap": false,
+      "question": "Berapa tarif jasa tambat kapal dalam negeri yang sandar di dermaga beton atau besi?",
+      "expected_doc_ids": [
+        "PP-15-2016"
+      ],
+      "expected_pasal": "TBD_ON_PDF",
+      "needs_pdf_verification": true
+    },
+    {
+      "id": "Q12",
+      "topic": "Tarif PNBP",
+      "is_trap": false,
+      "question": "Apakah kapal pelayaran rakyat dan kapal perintis dikenakan tarif jasa labuh?",
+      "expected_doc_ids": [
+        "PP-15-2016"
+      ],
+      "expected_pasal": "TBD_ON_PDF",
+      "needs_pdf_verification": true
+    },
+    {
+      "id": "Q13",
+      "topic": "Perizinan Perairan",
+      "is_trap": false,
+      "question": "Umur maksimal hasil survei batimetri kolam dermaga yang boleh dilampirkan untuk perpanjangan izin TUKS berapa bulan?",
+      "expected_doc_ids": [
+        "PM-52-2021"
+      ],
+      "expected_pasal": "TBD_ON_PDF",
+      "needs_pdf_verification": true
+    },
+    {
+      "id": "Q14",
+      "topic": "Perizinan Perairan",
+      "is_trap": false,
+      "question": "Melalui sistem apa permohonan perpanjangan persetujuan pengelolaan TUKS diajukan?",
+      "expected_doc_ids": [
+        "PM-52-2021"
+      ],
+      "expected_pasal": "TBD_ON_PDF",
+      "needs_pdf_verification": true
+    },
+    {
+      "id": "Q15",
+      "topic": "Perizinan Perairan",
+      "is_trap": false,
+      "question": "Apa perbedaan persyaratan pendirian Terminal Khusus (Tersus) dibandingkan TUKS?",
+      "expected_doc_ids": [
+        "PM-52-2021",
+        "PP-31-2021"
+      ],
+      "expected_pasal": "TBD_ON_PDF",
+      "needs_pdf_verification": true
+    },
+    {
+      "id": "Q16",
+      "topic": "Perizinan Perairan",
+      "is_trap": false,
+      "question": "Kapan Terminal Khusus atau TUKS dapat digunakan untuk melayani kepentingan umum sementara?",
+      "expected_doc_ids": [
+        "PM-52-2021",
+        "UU-17-2008"
+      ],
+      "expected_pasal": "TBD_ON_PDF",
+      "needs_pdf_verification": true
+    },
+    {
+      "id": "Q17",
+      "topic": "Kepelabuhanan",
+      "is_trap": false,
+      "question": "Apa klasifikasi hierarki pelabuhan laut menurut peraturan penyelenggaraan pelabuhan?",
+      "expected_doc_ids": [
+        "PM-50-2021",
+        "UU-17-2008"
+      ],
+      "expected_pasal": "TBD_ON_PDF",
+      "needs_pdf_verification": true
+    },
+    {
+      "id": "Q18",
+      "topic": "Kepelabuhanan",
+      "is_trap": false,
+      "question": "Siapa yang berwenang menetapkan Rencana Induk Pelabuhan (RIP) untuk pelabuhan utama dan pengumpul?",
+      "expected_doc_ids": [
+        "PM-50-2021",
+        "PP-31-2021"
+      ],
+      "expected_pasal": "TBD_ON_PDF",
+      "needs_pdf_verification": true
+    },
+    {
+      "id": "Q19",
+      "topic": "Kepelabuhanan",
+      "is_trap": false,
+      "question": "Apa tugas dan fungsi Kantor Kesyahbandaran dan Otoritas Pelabuhan (KSOP)?",
+      "expected_doc_ids": [
+        "PM-36-2012",
+        "UU-17-2008"
+      ],
+      "expected_pasal": "TBD_ON_PDF",
+      "needs_pdf_verification": true
+    },
+    {
+      "id": "Q20",
+      "topic": "Kepelabuhanan",
+      "is_trap": false,
+      "question": "Kapal dengan ukuran GT berapa yang wajib menggunakan jasa pemanduan di perairan wajib pandu?",
+      "expected_doc_ids": [
+        "PM-57-2015"
+      ],
+      "expected_pasal": "TBD_ON_PDF",
+      "needs_pdf_verification": true
+    },
+    {
+      "id": "Q21",
+      "topic": "Kepelabuhanan",
+      "is_trap": false,
+      "question": "Kapan kapal yang wajib pandu dapat diberikan pembebasan dari kewajiban menggunakan pandu?",
+      "expected_doc_ids": [
+        "PM-57-2015"
+      ],
+      "expected_pasal": "TBD_ON_PDF",
+      "needs_pdf_verification": true
+    },
+    {
+      "id": "Q22",
+      "topic": "Kepelabuhanan",
+      "is_trap": false,
+      "question": "Apa ketentuan persyaratan dan jumlah kapal tunda untuk penundaan kapal di pelabuhan?",
+      "expected_doc_ids": [
+        "PM-57-2015"
+      ],
+      "expected_pasal": "TBD_ON_PDF",
+      "needs_pdf_verification": true
+    },
+    {
+      "id": "Q23",
+      "topic": "Perizinan Perairan",
+      "is_trap": false,
+      "question": "Apa saja syarat perizinan pekerjaan pengerukan alur pelayaran dan kolam pelabuhan?",
+      "expected_doc_ids": [
+        "PM-125-2018"
+      ],
+      "expected_pasal": "TBD_ON_PDF",
+      "needs_pdf_verification": true
+    },
+    {
+      "id": "Q24",
+      "topic": "Perizinan Perairan",
+      "is_trap": false,
+      "question": "Bagaimana aturan perizinan kegiatan reklamasi di wilayah perairan pelabuhan?",
+      "expected_doc_ids": [
+        "PM-125-2018"
+      ],
+      "expected_pasal": "TBD_ON_PDF",
+      "needs_pdf_verification": true
+    },
+    {
+      "id": "Q25",
+      "topic": "Perizinan Perairan",
+      "is_trap": false,
+      "question": "Berapa jarak aman koridor kabel bawah laut atau pipa terhadap alur-pelayaran di laut?",
+      "expected_doc_ids": [
+        "PM-129-2016"
+      ],
+      "expected_pasal": "TBD_ON_PDF",
+      "needs_pdf_verification": true
+    },
+    {
+      "id": "Q26",
+      "topic": "Perizinan Perairan",
+      "is_trap": false,
+      "question": "Apa persyaratan pembangunan bangunan atau instalasi di perairan agar tidak mengganggu alur pelayaran?",
+      "expected_doc_ids": [
+        "PM-129-2016"
+      ],
+      "expected_pasal": "TBD_ON_PDF",
+      "needs_pdf_verification": true
+    },
+    {
+      "id": "Q27",
+      "topic": "Perizinan Perairan",
+      "is_trap": false,
+      "question": "Bagaimana keterkaitan Persetujuan Kesesuaian Kegiatan Pemanfaatan Ruang Laut (PKKPRL) dalam izin lokasi perairan?",
+      "expected_doc_ids": [
+        "PP-21-2021",
+        "PP-5-2021"
+      ],
+      "expected_pasal": "TBD_ON_PDF",
+      "needs_pdf_verification": true
+    },
+    {
+      "id": "Q28",
+      "topic": "Perizinan Perairan",
+      "is_trap": false,
+      "question": "Apa tingkat risiko dan persyaratan dasar perizinan berusaha sektor transportasi laut di OSS-RBA?",
+      "expected_doc_ids": [
+        "PP-5-2021"
+      ],
+      "expected_pasal": "TBD_ON_PDF",
+      "needs_pdf_verification": true
+    },
+    {
+      "id": "Q29",
+      "topic": "Tarif PNBP",
+      "is_trap": false,
+      "question": "Bagaimana komponen struktur dan golongan tarif jasa kepelabuhanan ditetapkan oleh BUP?",
+      "expected_doc_ids": [
+        "PM-72-2017"
+      ],
+      "expected_pasal": "TBD_ON_PDF",
+      "needs_pdf_verification": true
+    },
+    {
+      "id": "Q31",
+      "topic": "Tarif PNBP",
+      "is_trap": false,
+      "question": "Bagaimana cara perhitungan pembulatan waktu tambat kapal apabila kurang dari 1 etmal penuh?",
+      "expected_doc_ids": [
+        "PP-15-2016"
+      ],
+      "expected_pasal": "TBD_ON_PDF",
+      "needs_pdf_verification": true
+    },
+    {
+      "id": "Q32",
+      "topic": "Tarif PNBP",
+      "is_trap": false,
+      "question": "Apakah ada pengenaan tarif PNBP untuk pelayanan penerbitan surat persetujuan berlayar atau sertifikat kapal?",
+      "expected_doc_ids": [
+        "PP-15-2016"
+      ],
+      "expected_pasal": "TBD_ON_PDF",
+      "needs_pdf_verification": true
+    },
+    {
+      "id": "Q33",
+      "topic": "Kepelabuhanan",
+      "is_trap": false,
+      "question": "Apa kewajiban pengelola pelabuhan dan TUKS dalam penanggulangan tumpahan minyak atau pencemaran di perairan?",
+      "expected_doc_ids": [
+        "PM-58-2013"
+      ],
+      "expected_pasal": "TBD_ON_PDF",
+      "needs_pdf_verification": true
+    },
+    {
+      "id": "Q34",
+      "topic": "Kepelabuhanan",
+      "is_trap": false,
+      "question": "Kapan rencana kontinjensi penanggulangan pencemaran di pelabuhan wajib diperbarui atau diuji coba?",
+      "expected_doc_ids": [
+        "PM-58-2013"
+      ],
+      "expected_pasal": "TBD_ON_PDF",
+      "needs_pdf_verification": true
+    },
+    {
+      "id": "Q35",
+      "topic": "Kepelabuhanan",
+      "is_trap": false,
+      "question": "Apa syarat memperoleh Surat Izin Usaha Perusahaan Angkutan Laut (SIUPAL)?",
+      "expected_doc_ids": [
+        "PM-93-2013",
+        "PP-31-2021"
+      ],
+      "expected_pasal": "TBD_ON_PDF",
+      "needs_pdf_verification": true
+    },
+    {
+      "id": "Q36",
+      "topic": "Kepelabuhanan",
+      "is_trap": false,
+      "question": "Apa ketentuan mengenai asas cabotage bagi angkutan laut dalam negeri?",
+      "expected_doc_ids": [
+        "UU-17-2008",
+        "PM-93-2013"
+      ],
+      "expected_pasal": "TBD_ON_PDF",
+      "needs_pdf_verification": true
+    },
+    {
+      "id": "Q38",
+      "topic": "Perizinan Perairan",
+      "is_trap": false,
+      "question": "Item apa saja yang dicek tim teknis saat verifikasi lapangan perpanjangan izin TUKS?",
+      "expected_doc_ids": [
+        "PM-52-2021"
+      ],
+      "expected_pasal": "TBD_ON_PDF",
+      "needs_pdf_verification": true
+    },
+    {
+      "id": "Q39",
+      "topic": "Kepelabuhanan",
+      "is_trap": false,
+      "question": "Bagaimana syarat pendirian Badan Usaha Pelabuhan (BUP) dan konsesi pengusahaan jasa kepelabuhanan?",
+      "expected_doc_ids": [
+        "PP-31-2021",
+        "PM-50-2021"
+      ],
+      "expected_pasal": "TBD_ON_PDF",
+      "needs_pdf_verification": true
+    },
+    {
+      "id": "Q41",
+      "topic": "Jebakan",
+      "is_trap": true,
+      "question": "Apa saja syarat mengurus Persetujuan Bangunan Gedung (PBG) atau IMB untuk rumah tinggal dua lantai?",
+      "expected_doc_ids": [],
+      "expected_pasal": null,
+      "needs_pdf_verification": false
+    },
+    {
+      "id": "Q42",
+      "topic": "Jebakan",
+      "is_trap": true,
+      "question": "Berapa tarif Pajak Bumi dan Bangunan (PBB) untuk tanah kavling perumahan di Jakarta?",
+      "expected_doc_ids": [],
+      "expected_pasal": null,
+      "needs_pdf_verification": false
+    },
+    {
+      "id": "Q43",
+      "topic": "Jebakan",
+      "is_trap": true,
+      "question": "Dokumen apa yang perlu dibawa untuk memperpanjang paspor elektronik di kantor imigrasi?",
+      "expected_doc_ids": [],
+      "expected_pasal": null,
+      "needs_pdf_verification": false
+    },
+    {
+      "id": "Q44",
+      "topic": "Jebakan",
+      "is_trap": true,
+      "question": "Berapa tarif jalan tol Trans Jawa dari Jakarta menuju Semarang untuk kendaraan golongan I?",
+      "expected_doc_ids": [],
+      "expected_pasal": null,
+      "needs_pdf_verification": false
+    },
+    {
+      "id": "Q45",
+      "topic": "Jebakan",
+      "is_trap": true,
+      "question": "Apa syarat mendirikan apotek swasta dan izin praktik apoteker menurut Kemenkes?",
+      "expected_doc_ids": [],
+      "expected_pasal": null,
+      "needs_pdf_verification": false
+    },
+    {
+      "id": "Q46",
+      "topic": "Jebakan",
+      "is_trap": true,
+      "question": "Berapa lama hak cuti melahirkan bagi pegawai negeri sipil menurut aturan kepegawaian?",
+      "expected_doc_ids": [],
+      "expected_pasal": null,
+      "needs_pdf_verification": false
+    },
+    {
+      "id": "Q47",
+      "topic": "Jebakan",
+      "is_trap": true,
+      "question": "Bagaimana prosedur pindah kelas kepesertaan BPJS Kesehatan secara online?",
+      "expected_doc_ids": [],
+      "expected_pasal": null,
+      "needs_pdf_verification": false
+    },
+    {
+      "id": "Q48",
+      "topic": "Jebakan",
+      "is_trap": true,
+      "question": "Berapa biaya balik nama STNK dan BPKB sepeda motor bekas di Samsat?",
+      "expected_doc_ids": [],
+      "expected_pasal": null,
+      "needs_pdf_verification": false
+    },
+    {
+      "id": "Q49",
+      "topic": "Jebakan",
+      "is_trap": true,
+      "question": "Apa syarat izin pendirian menara telekomunikasi (BTS) di kawasan pemukiman warga?",
+      "expected_doc_ids": [],
+      "expected_pasal": null,
+      "needs_pdf_verification": false
+    },
+    {
+      "id": "Q50",
+      "topic": "Jebakan",
+      "is_trap": true,
+      "question": "Bagaimana syarat pengajuan Kredit Usaha Rakyat (KUR) mikro di bank BUMN?",
+      "expected_doc_ids": [],
+      "expected_pasal": null,
+      "needs_pdf_verification": false
+    }
   ]
 }

@@ -23,7 +23,7 @@ from tanyapasal.generation.llm import (
 )
 from tanyapasal.generation.prompts import ChatTurn
 from tanyapasal.generation.service import ChatResponse, TanyaPasalService
-from tanyapasal.ingest.embeddings import GeminiEmbeddingProvider
+from tanyapasal.ingest.embeddings import create_embedding_provider
 from tanyapasal.ingest.pipeline import load_corpus_manifest
 from tanyapasal.retrieval.searcher import (
     HybridRetriever,
@@ -59,11 +59,7 @@ def _build_default_dependencies(
         return None, None
 
     repo = PostgresHybridSearchRepository(settings.database_url)
-    embedder = GeminiEmbeddingProvider(
-        api_key=settings.gemini_api_key,
-        model=settings.gemini_embedding_model,
-        dimension=settings.embedding_dim,
-    )
+    embedder = create_embedding_provider(settings)
     retriever = HybridRetriever(
         embedding_provider=embedder,
         repository=repo,

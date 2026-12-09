@@ -11,7 +11,7 @@ from tanyapasal.eval.evaluator import evaluate_retrieval, write_eval_csv
 from tanyapasal.ingest.embeddings import (
     DeterministicMockEmbeddingProvider,
     EmbeddingProvider,
-    GeminiEmbeddingProvider,
+    create_embedding_provider,
 )
 from tanyapasal.ingest.pipeline import (
     audit_r0_assets,
@@ -125,18 +125,14 @@ def _cmd_ingest(root: Path, doc_id: str | None, dry_run: bool, mock_embeddings: 
                 dimension=settings.embedding_dim
             )
         else:
-            if not settings.gemini_api_key:
+            if settings.embedding_provider != "local" and not settings.gemini_api_key:
                 print(
                     "Error: GEMINI_API_KEY belum diatur. Isi .env atau gunakan "
                     "--mock-embeddings / --dry-run.",
                     file=sys.stderr,
                 )
                 return 1
-            embedding_provider = GeminiEmbeddingProvider(
-                api_key=settings.gemini_api_key,
-                model=settings.gemini_embedding_model,
-                dimension=settings.embedding_dim,
-            )
+            embedding_provider = create_embedding_provider(settings)
 
     processed = 0
     skipped = 0
@@ -170,7 +166,9 @@ def _cmd_ingest(root: Path, doc_id: str | None, dry_run: bool, mock_embeddings: 
 
 def _cmd_eval(root: Path, output_path: Path, include_unverified: bool) -> int:
     settings = load_settings()
-    if not settings.database_url or not settings.gemini_api_key:
+    if not settings.database_url or (
+        settings.embedding_provider != "local" and not settings.gemini_api_key
+    ):
         print(
             "Error: DATABASE_URL dan GEMINI_API_KEY wajib diatur untuk evaluasi live.",
             file=sys.stderr,
@@ -179,11 +177,7 @@ def _cmd_eval(root: Path, output_path: Path, include_unverified: bool) -> int:
 
     eval_file = root / "data" / "eval_questions.json"
     questions = load_eval_questions(eval_file)
-    embedder = GeminiEmbeddingProvider(
-        api_key=settings.gemini_api_key,
-        model=settings.gemini_embedding_model,
-        dimension=settings.embedding_dim,
-    )
+    embedder = create_embedding_provider(settings)
     repo = PostgresHybridSearchRepository(settings.database_url)
     retriever = HybridRetriever(
         embedding_provider=embedder,
