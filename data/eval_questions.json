@@ -99,8 +99,8 @@
       "expected_doc_ids": [
         "PP-15-2016"
       ],
-      "expected_pasal": "TBD_ON_PDF",
-      "needs_pdf_verification": true
+      "expected_pasal": "Pasal 11 (Lampiran)",
+      "needs_pdf_verification": false
     },
     {
       "id": "Q10",
@@ -110,8 +110,8 @@
       "expected_doc_ids": [
         "PP-15-2016"
       ],
-      "expected_pasal": "TBD_ON_PDF",
-      "needs_pdf_verification": true
+      "expected_pasal": "Pasal 11 (Lampiran)",
+      "needs_pdf_verification": false
     },
     {
       "id": "Q11",
@@ -121,8 +121,8 @@
       "expected_doc_ids": [
         "PP-15-2016"
       ],
-      "expected_pasal": "TBD_ON_PDF",
-      "needs_pdf_verification": true
+      "expected_pasal": "Pasal 11 (Lampiran)",
+      "needs_pdf_verification": false
     },
     {
       "id": "Q12",
@@ -132,8 +132,8 @@
       "expected_doc_ids": [
         "PP-15-2016"
       ],
-      "expected_pasal": "TBD_ON_PDF",
-      "needs_pdf_verification": true
+      "expected_pasal": "Pasal 11 (Lampiran)",
+      "needs_pdf_verification": false
     },
     {
       "id": "Q13",
@@ -178,8 +178,8 @@
         "PM-52-2021",
         "UU-17-2008"
       ],
-      "expected_pasal": "TBD_ON_PDF",
-      "needs_pdf_verification": true
+      "expected_pasal": "PM-52-2021 Pasal 9; UU-17-2008 Pasal 105",
+      "needs_pdf_verification": false
     },
     {
       "id": "Q17",
@@ -190,8 +190,8 @@
         "PM-50-2021",
         "UU-17-2008"
       ],
-      "expected_pasal": "TBD_ON_PDF",
-      "needs_pdf_verification": true
+      "expected_pasal": "Pasal 70",
+      "needs_pdf_verification": false
     },
     {
       "id": "Q18",
@@ -202,8 +202,8 @@
         "PM-50-2021",
         "PP-31-2021"
       ],
-      "expected_pasal": "TBD_ON_PDF",
-      "needs_pdf_verification": true
+      "expected_pasal": "Pasal 40",
+      "needs_pdf_verification": false
     },
     {
       "id": "Q19",
@@ -214,8 +214,8 @@
         "PM-36-2012",
         "UU-17-2008"
       ],
-      "expected_pasal": "TBD_ON_PDF",
-      "needs_pdf_verification": true
+      "expected_pasal": "Pasal 2",
+      "needs_pdf_verification": false
     },
     {
       "id": "Q20",
@@ -225,8 +225,8 @@
       "expected_doc_ids": [
         "PM-57-2015"
       ],
-      "expected_pasal": "TBD_ON_PDF",
-      "needs_pdf_verification": true
+      "expected_pasal": "Pasal 27",
+      "needs_pdf_verification": false
     },
     {
       "id": "Q21",
@@ -258,8 +258,8 @@
       "expected_doc_ids": [
         "PM-125-2018"
       ],
-      "expected_pasal": "TBD_ON_PDF",
-      "needs_pdf_verification": true
+      "expected_pasal": "Pasal 3",
+      "needs_pdf_verification": false
     },
     {
       "id": "Q24",
@@ -269,8 +269,8 @@
       "expected_doc_ids": [
         "PM-125-2018"
       ],
-      "expected_pasal": "TBD_ON_PDF",
-      "needs_pdf_verification": true
+      "expected_pasal": "Pasal 20",
+      "needs_pdf_verification": false
     },
     {
       "id": "Q25",
@@ -291,8 +291,8 @@
       "expected_doc_ids": [
         "PM-129-2016"
       ],
-      "expected_pasal": "TBD_ON_PDF",
-      "needs_pdf_verification": true
+      "expected_pasal": "Pasal 77",
+      "needs_pdf_verification": false
     },
     {
       "id": "Q27",
@@ -336,8 +336,8 @@
       "expected_doc_ids": [
         "PP-15-2016"
       ],
-      "expected_pasal": "TBD_ON_PDF",
-      "needs_pdf_verification": true
+      "expected_pasal": "Pasal 11 (Lampiran)",
+      "needs_pdf_verification": false
     },
     {
       "id": "Q32",
@@ -347,8 +347,8 @@
       "expected_doc_ids": [
         "PP-15-2016"
       ],
-      "expected_pasal": "TBD_ON_PDF",
-      "needs_pdf_verification": true
+      "expected_pasal": "Pasal 11 (Lampiran)",
+      "needs_pdf_verification": false
     },
     {
       "id": "Q33",
@@ -358,8 +358,8 @@
       "expected_doc_ids": [
         "PM-58-2013"
       ],
-      "expected_pasal": "TBD_ON_PDF",
-      "needs_pdf_verification": true
+      "expected_pasal": "Pasal 2",
+      "needs_pdf_verification": false
     },
     {
       "id": "Q34",
@@ -393,8 +393,8 @@
         "UU-17-2008",
         "PM-93-2013"
       ],
-      "expected_pasal": "TBD_ON_PDF",
-      "needs_pdf_verification": true
+      "expected_pasal": "Pasal 8",
+      "needs_pdf_verification": false
     },
     {
       "id": "Q38",
