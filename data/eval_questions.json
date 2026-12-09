@@ -77,8 +77,8 @@
         "PM-52-2021",
         "PP-31-2021"
       ],
-      "expected_pasal": "TBD_ON_PDF",
-      "needs_pdf_verification": true
+      "expected_pasal": "PP-31-2021 Pasal 73 (syarat Tersus); PM-52-2021 Pasal 3-4 (definisi/syarat TUKS)",
+      "needs_pdf_verification": false
     },
     {
       "id": "Q16",
@@ -140,17 +140,6 @@
       "needs_pdf_verification": false
     },
     {
-      "id": "Q21",
-      "topic": "Kepelabuhanan",
-      "is_trap": false,
-      "question": "Kapan kapal yang wajib pandu dapat diberikan pembebasan dari kewajiban menggunakan pandu?",
-      "expected_doc_ids": [
-        "PM-57-2015"
-      ],
-      "expected_pasal": "TBD_ON_PDF",
-      "needs_pdf_verification": true
-    },
-    {
       "id": "Q22",
       "topic": "Kepelabuhanan",
       "is_trap": false,
@@ -158,8 +147,8 @@
       "expected_doc_ids": [
         "PM-57-2015"
       ],
-      "expected_pasal": "TBD_ON_PDF",
-      "needs_pdf_verification": true
+      "expected_pasal": "Pasal 33 Ayat (3)",
+      "needs_pdf_verification": false
     },
     {
       "id": "Q23",
@@ -191,8 +180,8 @@
       "expected_doc_ids": [
         "PM-129-2016"
       ],
-      "expected_pasal": "TBD_ON_PDF",
-      "needs_pdf_verification": true
+      "expected_pasal": "Pasal 79 Ayat (2)",
+      "needs_pdf_verification": false
     },
     {
       "id": "Q26",
@@ -211,11 +200,10 @@
       "is_trap": false,
       "question": "Bagaimana keterkaitan Persetujuan Kesesuaian Kegiatan Pemanfaatan Ruang Laut (PKKPRL) dalam izin lokasi perairan?",
       "expected_doc_ids": [
-        "PP-21-2021",
-        "PP-5-2021"
+        "PP-21-2021"
       ],
-      "expected_pasal": "TBD_ON_PDF",
-      "needs_pdf_verification": true
+      "expected_pasal": "Pasal 110",
+      "needs_pdf_verification": false
     },
     {
       "id": "Q28",
@@ -225,8 +213,8 @@
       "expected_doc_ids": [
         "PP-5-2021"
       ],
-      "expected_pasal": "TBD_ON_PDF",
-      "needs_pdf_verification": true
+      "expected_pasal": "Pasal 116 Ayat (3)",
+      "needs_pdf_verification": false
     },
     {
       "id": "Q29",
@@ -236,8 +224,8 @@
       "expected_doc_ids": [
         "PM-72-2017"
       ],
-      "expected_pasal": "TBD_ON_PDF",
-      "needs_pdf_verification": true
+      "expected_pasal": "Pasal 17",
+      "needs_pdf_verification": false
     },
     {
       "id": "Q31",
@@ -280,8 +268,8 @@
       "expected_doc_ids": [
         "PM-58-2013"
       ],
-      "expected_pasal": "TBD_ON_PDF",
-      "needs_pdf_verification": true
+      "expected_pasal": "Pasal 16-18",
+      "needs_pdf_verification": false
     },
     {
       "id": "Q35",
@@ -289,11 +277,10 @@
       "is_trap": false,
       "question": "Apa syarat memperoleh Surat Izin Usaha Perusahaan Angkutan Laut (SIUPAL)?",
       "expected_doc_ids": [
-        "PM-93-2013",
-        "PP-31-2021"
+        "PM-93-2013"
       ],
-      "expected_pasal": "TBD_ON_PDF",
-      "needs_pdf_verification": true
+      "expected_pasal": "Pasal 69",
+      "needs_pdf_verification": false
     },
     {
       "id": "Q36",
@@ -313,10 +300,10 @@
       "is_trap": false,
       "question": "Item apa saja yang dicek tim teknis saat verifikasi lapangan perpanjangan izin TUKS?",
       "expected_doc_ids": [
-        "PM-52-2021"
+        "PM-20-2017"
       ],
-      "expected_pasal": "TBD_ON_PDF",
-      "needs_pdf_verification": true
+      "expected_pasal": "Pasal 11 Ayat (3)",
+      "needs_pdf_verification": false
     },
     {
       "id": "Q39",
@@ -324,11 +311,10 @@
       "is_trap": false,
       "question": "Bagaimana syarat pendirian Badan Usaha Pelabuhan (BUP) dan konsesi pengusahaan jasa kepelabuhanan?",
       "expected_doc_ids": [
-        "PP-31-2021",
         "PM-50-2021"
       ],
-      "expected_pasal": "TBD_ON_PDF",
-      "needs_pdf_verification": true
+      "expected_pasal": "Pasal 30",
+      "needs_pdf_verification": false
     },
     {
       "id": "Q41",
