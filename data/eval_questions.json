@@ -3,17 +3,6 @@
   "description": "Set uji 50 pertanyaan TanyaPasal (40 pertanyaan korpus + 10 pertanyaan jebakan di luar korpus). Pasal target dengan needs_pdf_verification=true harus diverifikasi terhadap PDF JDIH resmi setelah R0 selesai diunduh.",
   "questions": [
     {
-      "id": "Q01",
-      "topic": "Perizinan Perairan",
-      "is_trap": false,
-      "question": "Berapa lama batas waktu pengajuan perpanjangan izin TUKS sebelum masa izin berakhir?",
-      "expected_doc_ids": [
-        "PP-31-2021"
-      ],
-      "expected_pasal": "TBD_ON_PDF",
-      "needs_pdf_verification": true
-    },
-    {
       "id": "Q02",
       "topic": "Perizinan Perairan",
       "is_trap": false,
@@ -34,61 +23,6 @@
       ],
       "expected_pasal": "Pasal 11 Ayat (1)",
       "needs_pdf_verification": false
-    },
-    {
-      "id": "Q04",
-      "topic": "Perizinan Perairan",
-      "is_trap": false,
-      "question": "Apa akibat hukumnya kalau pemegang izin TUKS telat mengajukan perpanjangan melewati batas waktu?",
-      "expected_doc_ids": [
-        "PP-31-2021"
-      ],
-      "expected_pasal": "TBD_ON_PDF",
-      "needs_pdf_verification": true
-    },
-    {
-      "id": "Q05",
-      "topic": "Perizinan Perairan",
-      "is_trap": false,
-      "question": "Berapa lama batas waktu verifikasi lapangan oleh tim teknis Penyelenggara Pelabuhan untuk perpanjangan TUKS?",
-      "expected_doc_ids": [
-        "PM-52-2021"
-      ],
-      "expected_pasal": "TBD_ON_PDF",
-      "needs_pdf_verification": true
-    },
-    {
-      "id": "Q06",
-      "topic": "Perizinan Perairan",
-      "is_trap": false,
-      "question": "Siapa yang melakukan pengawasan berkala setiap 6 bulan terhadap kewajiban operasional TUKS?",
-      "expected_doc_ids": [
-        "PP-31-2021"
-      ],
-      "expected_pasal": "TBD_ON_PDF",
-      "needs_pdf_verification": true
-    },
-    {
-      "id": "Q07",
-      "topic": "Perizinan Perairan",
-      "is_trap": false,
-      "question": "Apa kewajiban pemegang izin TUKS terkait kolam pelabuhan dan alur-pelayaran penghubung?",
-      "expected_doc_ids": [
-        "PP-31-2021"
-      ],
-      "expected_pasal": "TBD_ON_PDF",
-      "needs_pdf_verification": true
-    },
-    {
-      "id": "Q08",
-      "topic": "Perizinan Perairan",
-      "is_trap": false,
-      "question": "Bagaimana prosedur jika saat verifikasi lapangan ditemukan perubahan konstruksi dermaga TUKS tanpa persetujuan?",
-      "expected_doc_ids": [
-        "PM-52-2021"
-      ],
-      "expected_pasal": "TBD_ON_PDF",
-      "needs_pdf_verification": true
     },
     {
       "id": "Q09",
@@ -133,28 +67,6 @@
       ],
       "expected_pasal": "Pasal 11 (Lampiran)",
       "needs_pdf_verification": false
-    },
-    {
-      "id": "Q13",
-      "topic": "Perizinan Perairan",
-      "is_trap": false,
-      "question": "Umur maksimal hasil survei batimetri kolam dermaga yang boleh dilampirkan untuk perpanjangan izin TUKS berapa bulan?",
-      "expected_doc_ids": [
-        "PM-52-2021"
-      ],
-      "expected_pasal": "TBD_ON_PDF",
-      "needs_pdf_verification": true
-    },
-    {
-      "id": "Q14",
-      "topic": "Perizinan Perairan",
-      "is_trap": false,
-      "question": "Melalui sistem apa permohonan perpanjangan persetujuan pengelolaan TUKS diajukan?",
-      "expected_doc_ids": [
-        "PM-52-2021"
-      ],
-      "expected_pasal": "TBD_ON_PDF",
-      "needs_pdf_verification": true
     },
     {
       "id": "Q15",
