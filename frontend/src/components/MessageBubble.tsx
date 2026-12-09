@@ -38,30 +38,34 @@ export function MessageBubble({
   };
 
   const renderTextWithInlineCitations = (text: string) => {
-    const parts = text.split(/(\[\d+\])/g);
+    const parts = text.split(/(\[\d+\]|\*\*[^*]+\*\*)/g);
     const citationMap = new Map((message.citations ?? []).map((c) => [c.index, c]));
 
     return parts.map((part, idx) => {
-      const match = /^\[(\d+)\]$/.exec(part);
-      if (!match) {
-        return <span key={idx}>{part}</span>;
+      const citeMatch = /^\[(\d+)\]$/.exec(part);
+      if (citeMatch) {
+        const citeIndex = Number(citeMatch[1]);
+        const card = citationMap.get(citeIndex);
+        if (!card) {
+          return <span key={idx}>{part}</span>;
+        }
+        return (
+          <button
+            key={idx}
+            type="button"
+            onClick={() => onOpenCitation(card)}
+            title={`${card.doc_code} · ${card.pasal} (Hal. ${card.page_number})`}
+            className="inline-flex items-center justify-center px-1.5 py-0.5 mx-0.5 rounded-md bg-sky-50 hover:bg-sky-600 text-sky-700 hover:text-white border border-sky-200 font-mono text-[11px] font-semibold transition cursor-pointer align-baseline"
+          >
+            [{citeIndex}]
+          </button>
+        );
       }
-      const citeIndex = Number(match[1]);
-      const card = citationMap.get(citeIndex);
-      if (!card) {
-        return <span key={idx}>{part}</span>;
+      const boldMatch = /^\*\*([^*]+)\*\*$/.exec(part);
+      if (boldMatch) {
+        return <strong key={idx}>{boldMatch[1]}</strong>;
       }
-      return (
-        <button
-          key={idx}
-          type="button"
-          onClick={() => onOpenCitation(card)}
-          title={`${card.doc_code} · ${card.pasal} (Hal. ${card.page_number})`}
-          className="inline-flex items-center justify-center px-1.5 py-0.5 mx-0.5 rounded-md bg-sky-50 hover:bg-sky-600 text-sky-700 hover:text-white border border-sky-200 font-mono text-[11px] font-semibold transition cursor-pointer align-baseline"
-        >
-          [{citeIndex}]
-        </button>
-      );
+      return <span key={idx}>{part}</span>;
     });
   };
 
